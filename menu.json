@@ -1,0 +1,78 @@
+{
+  "_status": "SAMPLE STRUCTURE — the real menu was not attached. Replace every category/dish with the transcription of Rio's printed menu. All prices are TODO on purpose.",
+  "currency": "€",
+  "info": {
+    "hours": "TODO",
+    "orderUrl": "TODO",
+    "mapsUrl": ""
+  },
+  "categories": [
+    {
+      "id": "pica",
+      "name": "Pica",
+      "dishes": [
+        {
+          "name": "Pica Margarita",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/pica-margarita.png"
+        },
+        {
+          "name": "Pica me biftek",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/pica-me-biftek.png",
+          "tag": "E preferuara e stafit"
+        },
+        {
+          "name": "Pica Kapriçoza",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/pica-kapricoza.png"
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "dishes": [
+        {
+          "name": "Shpageti Bolonjeze",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/shpageti-bolonjeze.png"
+        }
+      ]
+    },
+    {
+      "id": "sallata",
+      "name": "Sallata",
+      "dishes": [
+        {
+          "name": "Sallatë Cezar",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/sallate-cezar.png"
+        },
+        {
+          "name": "Sallatë e përzier",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/sallate-e-perzier.png"
+        }
+      ]
+    },
+    {
+      "id": "pije",
+      "name": "Pije",
+      "dishes": [
+        {
+          "name": "Ujë",
+          "description": "TODO",
+          "price": "TODO",
+          "image": "img/dishes/uje.png"
+        }
+      ]
+    }
+  ]
+}

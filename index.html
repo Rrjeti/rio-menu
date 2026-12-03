@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Restaurant & Pizzeria Rio — digital menu
+  Rruga Beteja e Koshares, Pejë
+  Design & development: Rrjeti Agency — https://rrjetiagency.com
+  Menu content lives in menu.json (or a published Google Sheet, see README.md).
+-->
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rio — Menu | Restaurant & Pizzeria, Pejë</title>
+  <meta name="description" content="Menuja digjitale e Restaurant & Pizzeria Rio në Pejë. Pica nga furra me dru, pasta, sallata dhe pije, me foto dhe çmime. Ku shija takon ambientin.">
+  <meta name="author" content="Rrjeti Agency">
+  <meta name="theme-color" content="#0F0502">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="https://rio.rrjetiagency.com/">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- Open Graph / WhatsApp / Instagram previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Restaurant & Pizzeria Rio">
+  <meta property="og:title" content="Rio — Menu | Restaurant & Pizzeria, Pejë">
+  <meta property="og:description" content="Ku shija takon ambientin. Shiko menunë me foto dhe çmime.">
+  <meta property="og:url" content="https://rio.rrjetiagency.com/">
+  <meta property="og:image" content="https://rio.rrjetiagency.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="sq_AL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="preload" href="menu.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Kalo te menuja</a>
+
+  <header class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__mark">
+      <svg class="hero__ellipse" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+        <ellipse cx="150" cy="75" rx="146" ry="71" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <path class="hero__sparkle" d="M262 10 L264.2 17.8 L272 20 L264.2 22.2 L262 30 L259.8 22.2 L252 20 L259.8 17.8 Z" fill="currentColor"/>
+      </svg>
+      <h1 class="hero__logo">
+        <img id="logo" src="img/logo/rio-logo-white.svg" alt="Rio" width="220" height="110" fetchpriority="high">
+      </h1>
+    </div>
+    <p class="hero__tagline script">Ku shija takon ambientin</p>
+    <p class="hero__since label">23 vjet në zemër të Pejës</p>
+  </header>
+
+  <nav class="cats" aria-label="Kategoritë e menusë">
+    <div class="cats__track" id="cat-track" role="list"></div>
+  </nav>
+
+  <main id="menu" class="menu" tabindex="-1">
+    <p class="menu__loading label" id="menu-status">Duke ngarkuar menunë…</p>
+  </main>
+
+  <aside class="maker" aria-label="Rreth kësaj menuje">
+    <p class="maker__text">Kjo menu u ndërtua nga <strong>Rrjeti Agency</strong></p>
+    <a class="pill" id="maker-contact" href="https://rrjetiagency.com" target="_blank" rel="noopener">Na kontaktoni</a>
+  </aside>
+
+  <section class="info" aria-labelledby="info-title">
+    <h2 id="info-title" class="script info__title">Na vizitoni</h2>
+    <dl class="info__list">
+      <div><dt class="label">Adresa</dt><dd>Rruga Beteja e Koshares, Pejë</dd></div>
+      <div><dt class="label">Telefoni</dt><dd><a href="tel:+38349505303">+383 49 505 303</a></dd></div>
+      <div id="hours-row" hidden><dt class="label">Orari</dt><dd id="hours">TODO</dd></div>
+    </dl>
+    <div class="info__actions">
+      <a class="pill" id="maps-link" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20%26%20Pizzeria%20Rio%2C%20Rruga%20Beteja%20e%20Koshares%2C%20Pej%C3%AB" target="_blank" rel="noopener">Hap në Google Maps</a>
+      <a class="pill" id="order-link" href="#" target="_blank" rel="noopener" hidden>Porosit Online</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer__locked label"><span>RRUGA BETEJA E KOSHARES - PEJË</span> <span>• +383 49 505 303</span></p>
+    <div class="footer__credit">
+      <p>Menu digjitale nga <a href="https://rrjetiagency.com" target="_blank" rel="noopener"><strong>Rrjeti Agency</strong></a></p>
+      <p><a id="rrjeti-wa" href="https://rrjetiagency.com" target="_blank" rel="noopener">Dëshironi një menu të tillë për lokalin tuaj?</a></p>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+    <div class="sheet__inner">
+      <button class="sheet__close" type="button" aria-label="Mbyll" data-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="plate plate--lg" id="sheet-plate"></div>
+      <p class="sheet__tag label" id="sheet-tag" hidden></p>
+      <h2 class="sheet__name" id="sheet-name"></h2>
+      <p class="sheet__desc" id="sheet-desc"></p>
+      <p class="sheet__price price" id="sheet-price"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
