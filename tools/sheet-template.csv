@@ -1,4 +1,5 @@
-category,name,description,price,image,tag
-Pica,Pica Margarita,,TODO,img/dishes/pica-margarita.png,
-Pica,Pica me biftek,,TODO,img/dishes/pica-me-biftek.png,E preferuara e stafit
-Sallata,Sallatë Cezar,,TODO,img/dishes/sallate-cezar.png,
+category,name,description,price,price_l,image
+Pizza,Pizza margarita,"Sos domatesh, kaqkavall, origano",3.00,4.00,
+Pizza,Pizza proshutë,"Sos domatesh, kaqkavall, proshutë, origano",3.50,4.50,
+Risotto,Risotto vegjitarian,"Sallatë, oriz, perime, salcë",4.00,,
+Sosrat,Sos shtëpie,,0.50,,

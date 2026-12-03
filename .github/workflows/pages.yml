@@ -1,0 +1,42 @@
+# Deploys the site to GitHub Pages on every push to main.
+# Before uploading, it bakes menu.json into index.html (tools/prerender.js)
+# and picks up any new dish photos in img/dishes/.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prerender menu into index.html
+        run: node tools/prerender.js
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html 404.html favicon.ico styles.css app.js menu.json manifest.webmanifest robots.txt sitemap.xml CNAME img fonts qr _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

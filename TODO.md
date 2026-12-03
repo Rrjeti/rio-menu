@@ -1,18 +1,18 @@
-# TODOs for Rio menu
+# Open items — Rio menu
 
-## Blocking: needed before launch
-1. **The menu itself.** The photo/PDF was not attached, so `menu.json` holds a *sample structure only* (4 categories, 7 placeholder dishes, every price and description = TODO). Send the menu and I'll transcribe every category, dish, description and price exactly, with ë/ç checked.
-2. **Rio logo**: `img/logo/rio-logo-white.svg` (or .png) and the maroon version. Then run `node tools/build-assets.js` to put it into the favicon, OG image and table sticker (they currently show a dashed "LOGO" slot or a sparkle icon).
-3. **Signature font file**: `fonts/Signature.woff2` (falls back to Mrs Saint Delafield until then).
+## Please confirm
+1. **Spellings kept exactly as on the printed menu.** These look like typos. Say the word and I'll fix them:
+   - Pizza shtëpie: "**pershutë**" (proshutë?)
+   - Pizza vegjitariana: "domate e **fresket**" (freskëta?)
+   - Pizza bolognese: "**salce** bolognese" (salcë?)
+   - Pizza / Risotto fruta di mare: "fruta **te** detit" (të?)
+   - Extra: "Djath **shtepie** 100gr" (shtëpie? Elsewhere it's "Sos shtëpie")
+   - Sosrat: "Sos i **hudhres**" (hudhrës?)
+2. **Second phone number.** The printed menu says "049/046 505-303", so the info block lists +383 49 505 303 and +383 46 505 303. The locked footer keeps only 49. Is 046 correct?
+3. **Opening days.** Hours are 07:00–23:00. Search engines are told this is *every day*. Correct?
+4. **Category order** on the site: Pizza, Special Pizza, Makaroni-Spaghetti, Risotto, Sallata, Sandwich, Extra, Sosrat (sauces moved to the end). Easy to change in `menu.json`.
 
-## Info to fill in `menu.json` → `info`
-5. **Opening hours** (`info.hours`). The row stays hidden until it's set.
-6. **Online order link** (`info.orderUrl`). Does Rio have one? The "Porosit Online" button stays hidden until it's set.
-7. *(optional)* Rio's exact Google Maps share link (`info.mapsUrl`). It currently opens a Maps search for "Restaurant & Pizzeria Rio, Rruga Beteja e Koshares, Pejë".
-
-## Rrjeti
-8. **Rrjeti WhatsApp number** → `RRJETI_WHATSAPP` in `app.js` (international format, no +). Until it's set, "Dëshironi një menu të tillë…" and "Na kontaktoni" link to rrjetiagency.com.
-
-## Later
-9. Dish photos → `img/dishes/<slug>.png` (+ `.webp`, then `USE_WEBP: true`).
-10. *(optional)* Google Sheet CSV URL → `SHEET_CSV_URL` in `app.js` (see README).
+## To do
+5. **Turn on GitHub Pages** (Settings → Pages → Source: GitHub Actions) and add the DNS record. See README.
+6. **Exact map pin.** The embedded map searches "Restaurant Pizzeria Rio, Rruga Beteja e Koshares, Pejë". Check the pin, and if it's off, paste Google's embed URL into `info.mapEmbedUrl` (README → Map).
+7. **Dish photos** go in `img/dishes/<slug>.png` (picked up automatically).

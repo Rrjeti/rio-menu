@@ -1,46 +1,295 @@
 {
-  "_status": "SAMPLE STRUCTURE — the real menu was not attached. Replace every category/dish with the transcription of Rio's printed menu. All prices are TODO on purpose.",
   "currency": "€",
   "info": {
-    "hours": "TODO",
-    "orderUrl": "TODO",
-    "mapsUrl": ""
+    "hours": "07:00 – 23:00",
+    "phones": [
+      "+383 49 505 303",
+      "+383 46 505 303"
+    ],
+    "delivery": "Dërgesa falas",
+    "orderUrl": "",
+    "mapsUrl": "https://maps.app.goo.gl/UTSUBSZJn1tjHVnx6",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Restaurant%20Pizzeria%20Rio%2C%20Rruga%20Beteja%20e%20Koshares%2C%20Pej%C3%AB&z=17&output=embed"
   },
   "categories": [
     {
-      "id": "pica",
-      "name": "Pica",
+      "id": "pizza",
+      "name": "Pizza",
+      "note": "M 28 cm · L 33 cm",
       "dishes": [
         {
-          "name": "Pica Margarita",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/pica-margarita.png"
+          "name": "Pizza margarita",
+          "description": "Sos domatesh, kaqkavall, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "3.00"
+            },
+            {
+              "label": "L",
+              "price": "4.00"
+            }
+          ]
         },
         {
-          "name": "Pica me biftek",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/pica-me-biftek.png",
-          "tag": "E preferuara e stafit"
+          "name": "Pizza proshutë",
+          "description": "Sos domatesh, kaqkavall, proshutë, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "3.50"
+            },
+            {
+              "label": "L",
+              "price": "4.50"
+            }
+          ]
         },
         {
-          "name": "Pica Kapriçoza",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/pica-kapricoza.png"
+          "name": "Pizza funghi",
+          "description": "Sos domatesh, kaqkavall, këpurdha, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "3.50"
+            },
+            {
+              "label": "L",
+              "price": "4.50"
+            }
+          ]
+        },
+        {
+          "name": "Pizza sallami",
+          "description": "Sos domatesh, kaqkavall, suxhuk viqi, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "3.50"
+            },
+            {
+              "label": "L",
+              "price": "4.50"
+            }
+          ]
+        },
+        {
+          "name": "Pizza tuna",
+          "description": "Sos domatesh, kaqkavall, tuna, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.00"
+            },
+            {
+              "label": "L",
+              "price": "5.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza italiane",
+          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.00"
+            },
+            {
+              "label": "L",
+              "price": "5.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza spinachi",
+          "description": "Sos domatesh, kaqkavall, spinach, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.00"
+            },
+            {
+              "label": "L",
+              "price": "5.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza shtëpie",
+          "description": "Sos domatesh, kaqkavall, pershutë, këpurdha, speca, qepë, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.50"
+            },
+            {
+              "label": "L",
+              "price": "5.50"
+            }
+          ]
+        },
+        {
+          "name": "Pizza vegjitariana",
+          "description": "Sos domatesh, kaqkavall, këpurdha, speca, qepë, domate e fresket, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.50"
+            },
+            {
+              "label": "L",
+              "price": "5.50"
+            }
+          ]
+        },
+        {
+          "name": "Pizza 4 djathrat",
+          "description": "Sos domatesh, kaqkavall, 4 lloje të djathrave, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "4.50"
+            },
+            {
+              "label": "L",
+              "price": "5.50"
+            }
+          ]
         }
       ]
     },
     {
-      "id": "pasta",
-      "name": "Pasta",
+      "id": "special-pizza",
+      "name": "Special Pizza",
+      "note": "M 28 cm · L 33 cm",
       "dishes": [
         {
-          "name": "Shpageti Bolonjeze",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/shpageti-bolonjeze.png"
+          "name": "Pizza rukola",
+          "description": "Sos domatesh, kaqkavall, proshutë, rukolë, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "5.00"
+            },
+            {
+              "label": "L",
+              "price": "6.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza bolognese",
+          "description": "Sos domatesh, kaqkavall, salce bolognese, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "5.50"
+            },
+            {
+              "label": "L",
+              "price": "6.50"
+            }
+          ]
+        },
+        {
+          "name": "Pizza me mish pule",
+          "description": "Sos domatesh, kaqkavall, mish pule, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "6.00"
+            },
+            {
+              "label": "L",
+              "price": "7.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza me mish bifteku",
+          "description": "Sos domatesh, kaqkavall, copeza të biftekut, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "8.00"
+            },
+            {
+              "label": "L",
+              "price": "9.00"
+            }
+          ]
+        },
+        {
+          "name": "Pizza fruta di mare",
+          "description": "Sos domatesh, kaqkavall, fruta te detit, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "8.50"
+            },
+            {
+              "label": "L",
+              "price": "9.50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makaroni-spaghetti",
+      "name": "Makaroni-Spaghetti",
+      "dishes": [
+        {
+          "name": "Bolognese",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Napoli",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Carbonara",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Spinachi",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Fruta di mare",
+          "description": "",
+          "price": "9.50"
+        }
+      ]
+    },
+    {
+      "id": "risotto",
+      "name": "Risotto",
+      "dishes": [
+        {
+          "name": "Risotto vegjitarian",
+          "description": "Sallatë, oriz, perime, salcë",
+          "price": "4.00"
+        },
+        {
+          "name": "Risotto mish pule",
+          "description": "Sallatë, oriz, perime, mish pule, salcë",
+          "price": "4.50"
+        },
+        {
+          "name": "Risotto mish viqi",
+          "description": "Sallatë, oriz, perime, mish viqi, salcë",
+          "price": "5.00"
+        },
+        {
+          "name": "Risotto fruta di mare",
+          "description": "Sallatë, oriz, perime, fruta te detit, salcë",
+          "price": "9.50"
         }
       ]
     },
@@ -49,28 +298,108 @@
       "name": "Sallata",
       "dishes": [
         {
-          "name": "Sallatë Cezar",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/sallate-cezar.png"
+          "name": "Sallatë mish pule",
+          "description": "",
+          "price": "4.00"
         },
         {
-          "name": "Sallatë e përzier",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/sallate-e-perzier.png"
+          "name": "Sallatë proshutë",
+          "description": "",
+          "price": "4.00"
+        },
+        {
+          "name": "Sallatë Rio",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Sallatë tuna",
+          "description": "",
+          "price": "4.50"
         }
       ]
     },
     {
-      "id": "pije",
-      "name": "Pije",
+      "id": "sandwich",
+      "name": "Sandwich",
       "dishes": [
         {
-          "name": "Ujë",
-          "description": "TODO",
-          "price": "TODO",
-          "image": "img/dishes/uje.png"
+          "name": "Sandwich proshutë",
+          "description": "Sos domatesh, kaqkavall, proshutë",
+          "price": "3.50"
+        },
+        {
+          "name": "Sandwich tuna",
+          "description": "Sos domatesh, kaqkavall, tuna",
+          "price": "3.50"
+        },
+        {
+          "name": "Sandwich pule",
+          "description": "Sos domatesh, kaqkavall, proshutë pule",
+          "price": "3.50"
+        },
+        {
+          "name": "Sandwich italian",
+          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha",
+          "price": "4.00"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "name": "Extra",
+      "dishes": [
+        {
+          "name": "Kaqkavall i fërguar",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Djath shtepie 100gr",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Pomfrit pa djath",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Pomfrit me djath",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Meze e ftohtë",
+          "description": "",
+          "price": "6.50"
+        },
+        {
+          "name": "Meze e ngrohtë",
+          "description": "",
+          "price": "10.50"
+        }
+      ]
+    },
+    {
+      "id": "sosrat",
+      "name": "Sosrat",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Sos shtëpie",
+          "description": "",
+          "price": "0.50"
+        },
+        {
+          "name": "Sos i hudhres",
+          "description": "",
+          "price": "0.50"
+        },
+        {
+          "name": "Sos sweet chili",
+          "description": "",
+          "price": "0.50"
         }
       ]
     }

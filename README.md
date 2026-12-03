@@ -1,18 +1,20 @@
 # Rio — digital menu
 
-Mobile-first QR menu for **Restaurant & Pizzeria Rio** (Rruga Beteja e Koshares, Pejë), live at
-**https://rio.rrjetiagency.com**. Built by [Rrjeti Agency](https://rrjetiagency.com).
+Mobile-first QR menu for **Restaurant & Pizzeria Rio** (Rruga Beteja e Koshares, Pejë).
+Live: **https://rio.rrjetiagency.com**. Built by [Rrjeti Agency](https://rrjetiagency.com).
 
-Static site: `index.html` + `styles.css` + `app.js` + `menu.json`. No framework, no build step.
+Plain HTML/CSS/JS, with no framework and no dependencies. The menu lives in `menu.json`. On every push,
+a GitHub Action bakes it into `index.html` (instant first paint, full SEO) and deploys to GitHub Pages.
 
 ```
-index.html  styles.css  app.js  menu.json  CNAME
-img/dishes/   dish photos (transparent PNG, optional .webp)
-img/logo/     rio-logo-white.svg|png  (+ maroon version)
-img/          favicon.svg, favicon-32.png, apple-touch-icon.png, og-image.jpg
-fonts/        Signature.woff2 (or .woff/.otf/.ttf)
-qr/           rio-menu-qr.svg, rio-menu-qr.png, table-sticker.pdf
-tools/        make-qr.py, build-assets.js, sheet-template.csv
+index.html  styles.css  app.js  menu.json      the site
+img/dishes/        dish photos (auto-detected by name)
+img/logo/          Rio logo (white / maroon), R mark for icons
+img/               favicons, app icons, og-image.jpg (WhatsApp/Instagram preview)
+fonts/             Montserrat + Mrs Saint Delafield (self-hosted WOFF2)
+qr/                rio-menu-qr.svg / .png, table-sticker.pdf
+tools/             prerender.js, build-assets.js, make-qr.py, sheet-template.csv
+.github/workflows/pages.yml   build + deploy
 ```
 
 ## Preview locally
@@ -21,74 +23,76 @@ tools/        make-qr.py, build-assets.js, sheet-template.csv
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly won't work because the browser blocks `fetch("menu.json")` from `file://`.
+Then open http://localhost:8000.
 
-## Updating the menu
+## Updating the menu (prices, dishes, categories)
 
-Everything lives in `menu.json`:
+Edit `menu.json`, either on github.com with the pencil icon or locally, and commit to `main`. The site redeploys in about 1 minute.
 
 ```json
-{
-  "currency": "€",
-  "info": { "hours": "08:00 – 24:00", "orderUrl": "https://…", "mapsUrl": "" },
-  "categories": [
-    { "id": "pica", "name": "Pica", "dishes": [
-      { "name": "Pica me biftek", "description": "…", "price": "6.50",
-        "image": "img/dishes/pica-me-biftek.png", "tag": "E preferuara e stafit" }
-    ]}
-  ]
-}
+{ "name": "Pizza margarita", "description": "Sos domatesh, kaqkavall, origano",
+  "sizes": [ { "label": "M", "price": "3.00" }, { "label": "L", "price": "4.00" } ] }
+
+{ "name": "Risotto mish pule", "description": "Sallatë, oriz, perime, mish pule, salcë", "price": "4.50" }
 ```
 
-- **Price**: a string, shown exactly as written with " €" after it. `"TODO"` or an empty value shows "— €".
-- **description** / **tag**: optional. Leave description empty or `"TODO"` to hide it.
-- **info.hours**: the "Orari" row only appears once this is filled. **info.orderUrl**: the "Porosit Online" button only appears once this is set. **info.mapsUrl**: leave it empty to use a Google Maps search for the address, or paste the restaurant's own Maps share link.
-- Categories and dishes appear in the order they are written. The category bar is built automatically.
+- Use `price` for a single price, or `sizes` for M/L. Prices are strings, shown as written plus " €".
+- `description` is optional. `tag` (e.g. `"E preferuara e stafit"`) is an optional small label above the name.
+- A category's `note` (e.g. `"M 28 cm · L 33 cm"`) shows under the title. `"compact": true` shows the category as a simple price list without plates (used for Sosrat).
+- Dishes and categories appear in the order written.
+- `info` holds the hours, phones, delivery line, Google Maps link and map embed (see below).
 
-Commit and push. GitHub Pages updates in about a minute.
+If you edit locally and want to preview the baked version, run `node tools/prerender.js`. You don't have to, because the deploy runs it, and the page also loads `menu.json` by itself.
 
 ## Adding dish photos
 
-1. Export a top-down shot with the background removed as **transparent PNG**, square, about 800×800 px, with the food filling about 90% of the frame.
-2. Name it after the dish slug: lowercase, `ë→e`, `ç→c`, spaces to hyphens. *Pica me biftek* becomes `img/dishes/pica-me-biftek.png`.
-3. If `image` is missing in `menu.json`, the page looks for `img/dishes/<slug>.png` automatically. If no photo exists, the cream placeholder plate shows.
-4. **WebP (recommended)**: put `pica-me-biftek.webp` next to the PNG (e.g. `cwebp -q 82 -alpha_q 90 in.png -o out.webp`) and set `USE_WEBP: true` at the top of `app.js`. If a `.webp` is missing, the PNG is used instead.
+1. Export each dish as a **transparent PNG**: top-down, square, about 800×800 px, food filling about 90% of the frame.
+2. Name the file after the dish name: lowercase, `ë→e`, `ç→c`, spaces to `-`.
+   *Pizza me mish bifteku* becomes `img/dishes/pizza-me-mish-bifteku.png`, and *Sallatë Rio* becomes `img/dishes/sallate-rio.png`.
+3. Optionally add a WebP next to it (`pizza-me-mish-bifteku.webp`, ~70% smaller): `cwebp -q 82 -alpha_q 90 in.png -o out.webp`
+4. Commit. The deploy detects the photo automatically, with no `menu.json` change needed. Dishes without a photo keep the cream placeholder plate.
 
-## Logo and fonts
+## Map
 
-- Put `rio-logo-white.svg` (or `.png`) in `img/logo/`. The hero picks it up automatically. Until then the hero shows only the hairline ellipse. "Rio" is never typeset as a substitute.
-- Put the Signature font in `fonts/` as `Signature.woff2` (or `.woff` / `.otf` / `.ttf`). Until then the script falls back to *Mrs Saint Delafield*.
-- After adding either one, rebuild the share and print assets (this regenerates the favicons, the OG image and the sticker with the real logo and font):
-
-```bash
-node tools/build-assets.js
-```
+The page embeds a Google map, filtered to match the dark theme. For the exact pin:
+Google Maps → search the restaurant → **Share → Embed a map → Copy HTML**. Take just the `src="…"` URL and paste it into `info.mapEmbedUrl` in `menu.json`.
+The "Hap në Google Maps" button uses `info.mapsUrl` (currently the restaurant's share link).
 
 ## Optional: edit prices from a Google Sheet
 
-1. Create a Google Sheet with the header row `category,name,description,price,image,tag` (see `tools/sheet-template.csv`; import it with File → Import). One row per dish. Rows with the same `category` are grouped, in order.
-2. **File → Share → Publish to web**, choose the sheet tab and **Comma-separated values (.csv)**, then click Publish and copy the link.
-3. Paste the link into `SHEET_CSV_URL` at the top of `app.js`, then commit and push.
-4. Rio can now edit the sheet. Changes appear within about 5 minutes (Google's publish cache). If the sheet ever fails to load, the page falls back to `menu.json`, so keep that file reasonably current.
+1. Create a Sheet with the headers `category,name,description,price,price_l,image`. Import `tools/sheet-template.csv` as a starting point. Fill `price_l` only for M/L items: `price` becomes M and `price_l` becomes L.
+2. **File → Share → Publish to web**, choose the tab and **Comma-separated values (.csv)**, then click Publish and copy the link.
+3. Paste it into `SHEET_CSV_URL` at the top of `app.js` and commit.
 
-Hours and the order link always come from `menu.json` (`info`).
+Rio can then edit the Sheet, and changes show within about 5 minutes. If the Sheet can't be loaded, the page shows the menu built from `menu.json`.
+Note: search engines and link previews read the baked `menu.json` version. Copy big changes back into `menu.json` occasionally.
 
-## Hosting on GitHub Pages and DNS
+## Hosting: GitHub Pages and the custom domain rio.rrjetiagency.com
 
-1. The code lives at `github.com/Rrjeti/rio-menu` (must be **public** for Pages on a free plan). Go to **Settings → Pages**, choose **Source: Deploy from a branch**, then select **main / (root)**.
-2. The `CNAME` file already contains `rio.rrjetiagency.com`. In **Settings → Pages → Custom domain**, enter `rio.rrjetiagency.com` and save.
-3. At the DNS provider for `rrjetiagency.com`, add:
+**1. Turn on Pages (once).** In github.com/Rrjeti/rio-menu, go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The next push (or **Actions → Deploy to GitHub Pages → Run workflow**) publishes the site at
+`https://rrjeti.github.io/rio-menu/`.
 
-   | Type  | Name / Host | Value / Target                   | TTL  |
-   |-------|-------------|----------------------------------|------|
-   | CNAME | `rio`       | `rrjeti.github.io` | 3600 (or Auto) |
+**2. DNS.** At the DNS provider for `rrjetiagency.com`, add one record:
 
-   The repo lives in the `Rrjeti` GitHub org (`github.com/Rrjeti/rio-menu`), so the target is `rrjeti.github.io`, with no repo name and no `https://`. If the DNS is on Cloudflare, set the record to **DNS only** (grey cloud) until HTTPS is issued.
-4. **HTTPS**: wait for the DNS check in Settings → Pages to turn green (minutes, sometimes up to 24 h). GitHub then issues a Let's Encrypt certificate automatically. When the **Enforce HTTPS** checkbox becomes clickable, tick it.
-5. Optional but recommended: verify `rrjetiagency.com` under your GitHub account (**Settings → Pages → Verified domains**). This adds a TXT record so no one else can claim the subdomain.
+| Type  | Name / Host | Value / Target     | TTL  |
+|-------|-------------|--------------------|------|
+| CNAME | `rio`       | `rrjeti.github.io` | Auto / 3600 |
 
-## QR code and table sticker
+Use no repo name in the target, no `https://`, and no trailing path. On Cloudflare, set it to **DNS only** (grey cloud) at least until HTTPS is issued.
 
-- `qr/rio-menu-qr.svg` and `qr/rio-menu-qr.png` (2419 px, 600 dpi) encode `https://rio.rrjetiagency.com` with error correction level **H**, maroon `#330104` on cream `#FBFAE2`, and a 4-module quiet zone. `tools/make-qr.py` regenerates them and **decodes them in code** to confirm they scan.
-- `qr/table-sticker.pdf` is 80 × 80 mm with vector text and QR. `table-sticker-preview.png` is for quick viewing. It has no bleed. If the printer asks for 3 mm bleed, ask them to extend the background, or change `80mm` to `86mm` in `tools/build-assets.js` and add 3 mm padding.
-- Print the QR at **3 cm or larger** and test it with a couple of phones before a full print run.
+**3. Connect the domain.** Go to **Settings → Pages → Custom domain**, enter `rio.rrjetiagency.com` and click Save. Wait for the DNS check to pass (usually minutes, at most 24 h).
+
+**4. HTTPS.** GitHub issues a free certificate automatically. When the **Enforce HTTPS** checkbox becomes clickable, tick it.
+
+**5. Recommended.** Verify `rrjetiagency.com` for the org (**Org settings → Pages → Add a domain**, one TXT record). This stops anyone else from claiming a subdomain of it on GitHub.
+
+After step 3, `rrjeti.github.io/rio-menu` redirects to `rio.rrjetiagency.com`. (The `CNAME` file in the repo documents the domain. With Actions deploys, the Settings field is what counts.)
+
+**SEO after launch:** add the site to [Google Search Console](https://search.google.com/search-console) (Domain property `rrjetiagency.com`, or URL prefix `https://rio.rrjetiagency.com/`) and submit `sitemap.xml`. Put the menu link on Rio's Google Business Profile ("Menu" link) and Instagram bio; that's the biggest ranking boost for "pizzeria Pejë"-type searches.
+
+## Logo, icons, share image, sticker
+
+- Logo files are in `img/logo/`. After replacing them, run `node tools/build-assets.js` to rebuild the favicons, app icons, `og-image.jpg` and `qr/table-sticker.pdf`. It needs Playwright plus Chromium.
+- `python3 tools/make-qr.py` regenerates the QR (error correction H, maroon on cream, 4-module quiet zone) and decodes it to verify it scans. It needs `pip install segno zxing-cpp pillow`.
+- The sticker is 80 × 80 mm with no bleed. If the printer wants 3 mm bleed, ask them to extend the background. Print the QR at 3 cm or larger, and test with a few phones before a full run.

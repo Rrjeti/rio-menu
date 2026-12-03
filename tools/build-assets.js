@@ -1,7 +1,7 @@
 // Builds the share/print assets with the pre-installed Playwright Chromium:
 //   img/og-image.jpg (1200×630), img/favicon-32.png, img/apple-touch-icon.png,
 //   qr/table-sticker.pdf (80×80 mm, vector) and qr/table-sticker-preview.png
-// Re-run after adding the logo / Signature font:  node tools/build-assets.js
+// Re-run after changing the logo:  node tools/build-assets.js
 // (run `python3 tools/make-qr.py` first if the QR changed)
 const fs = require("fs");
 const path = require("path");
@@ -13,18 +13,20 @@ const mime = { svg: "image/svg+xml", png: "image/png", webp: "image/webp", woff2
 const dataURI = (f) => `data:${mime[path.extname(f).slice(1)]};base64,${fs.readFileSync(f).toString("base64")}`;
 const firstExisting = (list) => list.map((f) => p(f)).find((f) => fs.existsSync(f));
 
-const logoWhite = firstExisting(["img/logo/rio-logo-white.svg", "img/logo/rio-logo-white.png"]);
-const sigFont = firstExisting(["fonts/Signature.woff2", "fonts/Signature.woff", "fonts/Signature.otf", "fonts/Signature.ttf"]);
+const logoWhite = firstExisting(["img/logo/rio-logo-white.svg", "img/logo/rio-logo-white-full.png", "img/logo/rio-logo-white.png"]);
+const scriptFont = p("fonts/mrs-saint-delafield.woff2");
+const sansFont = p("fonts/montserrat-latin.woff2");
+const markWhite = firstExisting(["img/logo/rio-mark-white.png"]);
 const qrSvg = fs.readFileSync(p("qr/rio-menu-qr.svg"), "utf8");
 
 const base = `
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Mrs+Saint+Delafield&display=swap">
 <style>
-${sigFont ? `@font-face{font-family:"Signature";src:url(${dataURI(sigFont)});}` : ""}
+@font-face{font-family:"Mrs Saint Delafield";src:url(${dataURI(scriptFont)});}
+@font-face{font-family:"Montserrat";font-weight:100 900;src:url(${dataURI(sansFont)});}
 :root{--maroon:#330104;--night:#0F0502;--edge:#170001;--cream:#FBFAE2;--ember:#A75319}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--maroon);color:var(--cream);font-family:Montserrat,sans-serif;-webkit-font-smoothing:antialiased}
-.script{font-family:"Signature","Mrs Saint Delafield",cursive;font-weight:400;line-height:1}
+.script{font-family:"Mrs Saint Delafield",cursive;font-weight:400;line-height:1}
 .label{font-weight:600;text-transform:uppercase}
 .logo-slot{display:flex;align-items:center;justify-content:center}
 .logo-slot img{max-width:100%;max-height:100%}
@@ -46,8 +48,8 @@ background:radial-gradient(50% 60% at 50% 45%,rgba(167,83,25,.32),transparent 70
 <p class="label foot">Rruga Beteja e Koshares - Pejë • +383 49 505 303</p></body></html>`;
 
 const icon = (size) => `<!doctype html><html><head><meta charset="utf-8">${base}<style>
-body{width:${size}px;height:${size}px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(167,83,25,.35),transparent),var(--maroon)}
-.logo-slot{width:84%;height:84%}</style></head><body>${logoWhite ? logo() : fs.readFileSync(p("img/favicon.svg"), "utf8").replace("<svg ", `<svg width="${size}" height="${size}" `)}</body></html>`;
+body{width:${size}px;height:${size}px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(167,83,25,.35),transparent),var(--maroon);border-radius:0}
+img{width:72%;height:72%;object-fit:contain}</style></head><body>${markWhite ? `<img src="${dataURI(markWhite)}" alt="">` : fs.readFileSync(p("img/favicon.svg"), "utf8").replace("<svg ", `<svg width="${size}" height="${size}" `)}</body></html>`;
 
 // 80 × 80 mm table sticker
 const sticker = `<!doctype html><html><head><meta charset="utf-8">${base}<style>
@@ -81,6 +83,8 @@ ${logo("top")}
   await shot(og, 1200, 630, p("img/og-image.jpg"));
   await shot(icon(32), 32, 32, p("img/favicon-32.png"));
   await shot(icon(180), 180, 180, p("img/apple-touch-icon.png"));
+  await shot(icon(192), 192, 192, p("img/icon-192.png"));
+  await shot(icon(512), 512, 512, p("img/icon-512.png"));
 
   const page = await browser.newPage({ viewport: { width: 302, height: 302 }, deviceScaleFactor: 4 });
   await page.setContent(sticker, { waitUntil: "networkidle" });
@@ -88,5 +92,5 @@ ${logo("top")}
   await page.pdf({ path: p("qr/table-sticker.pdf"), width: "80mm", height: "80mm", printBackground: true, pageRanges: "1" });
   await page.screenshot({ path: p("qr/table-sticker-preview.png") });
   await browser.close();
-  console.log("Built og-image, favicons, table-sticker.pdf" + (logoWhite ? "" : "  (logo missing: placeholder slot used)") + (sigFont ? "" : "  (Signature font missing: Mrs Saint Delafield fallback)"));
+  console.log("Built og-image, favicons, table-sticker.pdf" + (logoWhite ? "" : "  (logo missing: placeholder slot used)"));
 })();
