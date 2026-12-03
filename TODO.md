@@ -4,7 +4,6 @@
 1. **The menu itself.** The photo/PDF was not attached, so `menu.json` holds a *sample structure only* (4 categories, 7 placeholder dishes, every price and description = TODO). Send the menu and I'll transcribe every category, dish, description and price exactly, with ë/ç checked.
 2. **Rio logo**: `img/logo/rio-logo-white.svg` (or .png) and the maroon version. Then run `node tools/build-assets.js` to put it into the favicon, OG image and table sticker (they currently show a dashed "LOGO" slot or a sparkle icon).
 3. **Signature font file**: `fonts/Signature.woff2` (falls back to Mrs Saint Delafield until then).
-4. **GitHub username** for the DNS CNAME target (`<username>.github.io`).
 
 ## Info to fill in `menu.json` → `info`
 5. **Opening hours** (`info.hours`). The row stays hidden until it's set.

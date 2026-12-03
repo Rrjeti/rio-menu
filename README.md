@@ -75,15 +75,15 @@ Hours and the order link always come from `menu.json` (`info`).
 
 ## Hosting on GitHub Pages and DNS
 
-1. Push this folder to a GitHub repo (e.g. `rio-menu`). Go to **Settings → Pages**, choose **Source: Deploy from a branch**, then select **main / (root)**.
+1. The code lives at `github.com/Rrjeti/rio-menu` (must be **public** for Pages on a free plan). Go to **Settings → Pages**, choose **Source: Deploy from a branch**, then select **main / (root)**.
 2. The `CNAME` file already contains `rio.rrjetiagency.com`. In **Settings → Pages → Custom domain**, enter `rio.rrjetiagency.com` and save.
 3. At the DNS provider for `rrjetiagency.com`, add:
 
    | Type  | Name / Host | Value / Target                   | TTL  |
    |-------|-------------|----------------------------------|------|
-   | CNAME | `rio`       | `<your-github-username>.github.io` | 3600 (or Auto) |
+   | CNAME | `rio`       | `rrjeti.github.io` | 3600 (or Auto) |
 
-   The target is your GitHub username (or org name) followed by `.github.io`, with no repo name and no `https://`. If the DNS is on Cloudflare, set the record to **DNS only** (grey cloud) until HTTPS is issued.
+   The repo lives in the `Rrjeti` GitHub org (`github.com/Rrjeti/rio-menu`), so the target is `rrjeti.github.io`, with no repo name and no `https://`. If the DNS is on Cloudflare, set the record to **DNS only** (grey cloud) until HTTPS is issued.
 4. **HTTPS**: wait for the DNS check in Settings → Pages to turn green (minutes, sometimes up to 24 h). GitHub then issues a Let's Encrypt certificate automatically. When the **Enforce HTTPS** checkbox becomes clickable, tick it.
 5. Optional but recommended: verify `rrjetiagency.com` under your GitHub account (**Settings → Pages → Verified domains**). This adds a TXT record so no one else can claim the subdomain.
 
