@@ -66,8 +66,9 @@
           idx++;
           return;
         }
-        html += '<li class="reveal"><button class="card" type="button" data-dish="' + (idx++) + '" aria-haspopup="dialog">' +
-          '<span class="plate">' + plateHTML(d, true) + "</span>" +
+        var hasImg = !isEmpty(d.image);
+        html += '<li class="reveal"><button class="card' + (hasImg ? "" : " card--text") + '" type="button" data-dish="' + (idx++) + '" aria-haspopup="dialog">' +
+          (hasImg ? '<span class="plate">' + plateHTML(d, true) + "</span>" : "") +
           '<span class="card__body">' +
             (d.tag ? '<span class="card__tag label">' + esc(d.tag) + "</span>" : "") +
             '<span class="card__name">' + esc(d.name) + "</span>" +
@@ -303,6 +304,7 @@
     var cur = state.menu.currency || "€";
     var plate = $("#sheet-plate");
     plate.innerHTML = plateHTML(d, false);
+    plate.hidden = isEmpty(d.image);
     var img = plate.querySelector("img");
     if (img) { img.onload = function () { img.classList.add("is-loaded"); }; if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); }
     $("#sheet-cat").textContent = cat.name + (cat.note ? " · " + cat.note : "");
