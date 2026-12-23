@@ -209,7 +209,7 @@ svg { display: block; fill: none; }
   @supports (animation-timeline: view()) {
     .hero__photo { animation: turn linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
     .dish { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .section h2 { animation: write linear both; animation-timeline: view(); animation-range: entry 0% cover 16%; }
+    .section h2 { animation: write linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .dish__photo picture { display: block; animation: land linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
   }
 }
