@@ -1,0 +1,23 @@
+/* The restaurant's own look: fonts and colours. Swap this file (with restaurant.json,
+   menu.json and img/) to reuse the menu for another restaurant. */
+@font-face {
+  font-family: "Montserrat"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/montserrat-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Mrs Saint Delafield"; font-weight: 400; font-display: swap;
+  src: url("fonts/mrs-saint-delafield.woff2") format("woff2");
+}
+:root {
+  --ground: #FFFFFF;
+  --ink: #330104;        /* Rio maroon: logo, names, prices, buttons */
+  --ink-soft: #6A5051;   /* ingredients, notes */
+  --line: #EEE7E6;
+  --tint: #F8F3F2;       /* pressed states, card tops without a photo */
+  --blush: #EED9D5;      /* every second saved tile */
+  --shade: rgb(22 8 9 / .52);  /* behind an open sheet */
+  --on-ink: #FFFFFF;
+  --on-ink-soft: #DCC9C8;
+  --script: "Mrs Saint Delafield", cursive;
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

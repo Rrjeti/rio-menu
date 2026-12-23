@@ -117,7 +117,7 @@
         },
         {
           "name": "Pizza shtëpie",
-          "description": "Sos domatesh, kaqkavall, pershutë, këpurdha, speca, qepë, origano",
+          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha, speca, qepë, origano",
           "sizes": [
             {
               "label": "M",
@@ -131,7 +131,7 @@
         },
         {
           "name": "Pizza vegjitariana",
-          "description": "Sos domatesh, kaqkavall, këpurdha, speca, qepë, domate e fresket, origano",
+          "description": "Sos domatesh, kaqkavall, këpurdha, speca, qepë, domate e freskët, origano",
           "sizes": [
             {
               "label": "M",
@@ -180,7 +180,7 @@
         },
         {
           "name": "Pizza bolognese",
-          "description": "Sos domatesh, kaqkavall, salce bolognese, origano",
+          "description": "Sos domatesh, kaqkavall, salcë bolognese, origano",
           "sizes": [
             {
               "label": "M",
@@ -222,7 +222,7 @@
         },
         {
           "name": "Pizza fruta di mare",
-          "description": "Sos domatesh, kaqkavall, fruta te detit, origano",
+          "description": "Sos domatesh, kaqkavall, fruta të detit, origano",
           "sizes": [
             {
               "label": "M",
@@ -288,7 +288,7 @@
         },
         {
           "name": "Risotto fruta di mare",
-          "description": "Sallatë, oriz, perime, fruta te detit, salcë",
+          "description": "Sallatë, oriz, perime, fruta të detit, salcë",
           "price": "9.50"
         }
       ]
@@ -355,7 +355,7 @@
           "price": "1.00"
         },
         {
-          "name": "Djath shtepie 100gr",
+          "name": "Djath shtëpie 100gr",
           "description": "",
           "price": "2.00"
         },
@@ -392,7 +392,7 @@
           "price": "0.50"
         },
         {
-          "name": "Sos i hudhres",
+          "name": "Sos i hudhrës",
           "description": "",
           "price": "0.50"
         },

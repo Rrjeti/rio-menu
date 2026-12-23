@@ -1,373 +1,298 @@
-/* Restaurant & Pizzeria Rio — digital menu · Rrjeti Agency (https://rrjetiagency.com)
-   The render functions at the top are shared with tools/prerender.js (Node), which bakes the
-   menu into index.html for instant first paint and SEO. The browser part below adds interactivity. */
-(function () {
+/* Browser part: jumping between sections, saving dishes, comparing them.
+   Without this file the menu still shows in full (it is baked into index.html). */
+(() => {
   "use strict";
+  const R = window.MenuRender;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const site = JSON.parse($("#menu-data").textContent);
 
-  /* ---------------- CONFIG ---------------- */
-  var CONFIG = {
-    // Optional: published Google Sheet CSV link (File → Share → Publish to web → CSV).
-    // Leave empty to use menu.json only. If the sheet fails to load, the built-in menu is used.
-    SHEET_CSV_URL: ""
+  let cur, dishes; // dishes: slug → { d: dish, c: category }
+  function index(menu) {
+    cur = menu.currency || "€";
+    dishes = new Map();
+    menu.categories.forEach((c) => { if (!c.compact) c.dishes.forEach((d) => dishes.set(R.slugify(d.name), { d, c })); });
+  }
+  index(site.menu);
+
+  /* ---------- Layers: the phone's back button closes the open sheet, not the page ---------- */
+  const layers = [];
+  let afterClose = null;
+  function openLayer(close) { layers.push(close); history.pushState({ layer: layers.length }, ""); }
+  function closeLayer(after) { if (!layers.length) return; afterClose = after || null; history.back(); }
+  addEventListener("popstate", () => {
+    const close = layers.pop();
+    if (!close) return;
+    close();
+    if (afterClose) { const f = afterClose; afterClose = null; requestAnimationFrame(() => requestAnimationFrame(f)); }
+  });
+  function openSheet(el, html) {
+    el.innerHTML = html;
+    el.showModal();
+    openLayer(() => el.close());
+  }
+  $$("dialog").forEach((el) => {
+    el.addEventListener("cancel", (e) => { e.preventDefault(); closeLayer(); });
+    el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) closeLayer(); });
+  });
+  const closeBtn = `<button class="iconbtn" type="button" data-close aria-label="Mbyll">${R.icons.close}</button>`;
+
+  /* ---------- Sections: bar, list, jumping ---------- */
+  const tabs = $("#tabs"), track = $(".tabs__track"), jump = $("#jump");
+  let sections, active = -1, lockUntil = 0;
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    $$("a", track).forEach((t, j) => (j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+    const t = track.children[i];
+    track.scrollTo({ left: t.offsetLeft - (track.clientWidth - t.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  }
+  function readScroll() {
+    if (Date.now() < lockUntil) return;
+    const line = tabs.offsetHeight + innerHeight * 0.22;
+    let i = 0;
+    sections.forEach((s, j) => { if (s.getBoundingClientRect().top <= line) i = j; });
+    setActive(i);
+  }
+  let queued = false;
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; readScroll(); }); } }, { passive: true });
+  addEventListener("scrollend", () => { lockUntil = 0; readScroll(); });
+  const edge = () => tabs.classList.toggle("at-end", track.scrollLeft + track.clientWidth > track.scrollWidth - 8);
+  track.addEventListener("scroll", edge, { passive: true });
+  addEventListener("resize", edge);
+
+  function goTo(hash) {
+    const s = $(hash), i = sections.indexOf(s);
+    if (i < 0) return;
+    setActive(i);
+    lockUntil = Date.now() + 1200;
+    scrollTo({ top: s.getBoundingClientRect().top + scrollY - tabs.offsetHeight + 1, behavior: calm.matches ? "auto" : "smooth" });
+    history.replaceState(history.state, "", hash);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#kat-"]');
+    if (!a) return;
+    e.preventDefault();
+    const hash = a.getAttribute("href");
+    if (layers.length) closeLayer(() => goTo(hash)); else goTo(hash);
+  });
+
+  const from = (c) => {
+    const p = c.dishes.flatMap((d) => (d.sizes ? d.sizes.map((s) => s.price) : [d.price])).filter((x) => !R.isEmpty(x));
+    const n = p.map((x) => parseFloat(String(x).replace(",", ".")));
+    const min = Math.min(...n);
+    return p.length ? (min === Math.max(...n) ? "" : "nga ") + R.money(p[n.indexOf(min)], cur) : "";
   };
+  jump.innerHTML = R.icons.list + "Kategoritë";
+  jump.hidden = false;
+  jump.addEventListener("click", () => openSheet($("#cats"),
+    `<div class="sheet__head">Kategoritë${closeBtn}</div><ul>` + site.menu.categories.map((c, i) =>
+      `<li><a href="#${R.catId(c)}"${i === active ? ' aria-current="true"' : ""}>${R.esc(c.name)}<span>${R.esc(from(c))}</span></a></li>`).join("") + "</ul>"));
+  // The first screen already lists every section, so the button waits until that list is gone.
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => jump.classList.toggle("is-away", e.isIntersecting || e.boundingClientRect.top > 0)).observe($("#index"));
 
-  /* ---------------- Shared helpers (browser + Node) ---------------- */
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  /* ---------- Saved dishes ---------- */
+  const KEY = `menu:${site.id}:saved`;
+  const pile = $("#pile"), tray = $("#tray"), cards = $("#cards");
+  let saved = []; // newest first
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch { /* private mode: keep in memory */ }
+  saved = Array.isArray(saved) ? saved.filter((s) => dishes.has(s)) : [];
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* ditto */ } };
+
+  function tileHTML(slug) {
+    const { d } = dishes.get(slug);
+    if (!R.isEmpty(d.image)) return `<span class="tile tile--photo">${R.photoHTML(d, true)}</span>`;
+    return `<span class="tile${[...dishes.keys()].indexOf(slug) % 2 ? " tile--alt" : ""}">${R.esc(d.name)}</span>`;
+  }
+  function paint() {
+    $$("[data-save]").forEach((b) => {
+      const on = saved.includes(b.dataset.save), name = dishes.get(b.dataset.save)?.d.name || "";
+      b.setAttribute("aria-pressed", on);
+      b.setAttribute("aria-label", `${on ? "Hiq nga të ruajturat" : "Ruaj"}: ${name}`);
     });
+    pile.hidden = !saved.length;
+    pile.setAttribute("aria-label", `Pjatat e ruajtura: ${saved.length}. Hap për t'i krahasuar.`);
+    pile.innerHTML = saved.slice(0, 3).reverse().map(tileHTML).join("") + `<span class="pile__n">${saved.length}</span>`;
   }
-  function isEmpty(v) { return v == null || String(v).trim() === "" || /^todo$/i.test(String(v).trim()); }
-  function slugify(s) {
-    return String(s).toLowerCase()
-      .replace(/ë/g, "e").replace(/ç/g, "c")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  function toggle(slug, btn) {
+    const add = !saved.includes(slug);
+    saved = add ? [slug, ...saved] : saved.filter((s) => s !== slug);
+    store();
+    paint();
+    if (navigator.vibrate && add) { try { navigator.vibrate(12); } catch { /* not allowed */ } }
+    if (add && btn && tray.hidden && !calm.matches) fly(slug, btn);
   }
-  function money(p, cur) {
-    if (isEmpty(p)) return "— " + cur;
-    var s = String(p).trim();
-    return /€/.test(s) ? s : s + " " + cur;
+  // The dish travels from the button to the pile, so it is clear where it went.
+  function fly(slug, btn) {
+    const to = $(".tile:nth-last-child(2)", pile) || pile.lastElementChild.previousElementSibling;
+    const a = btn.getBoundingClientRect(), p = pile.getBoundingClientRect();
+    const x = p.right - 85, y = p.bottom - 95;
+    const t = document.createElement("div");
+    t.innerHTML = tileHTML(slug);
+    const f = t.firstElementChild;
+    f.classList.add("tile--fly");
+    f.style.left = x + "px"; f.style.top = y + "px";
+    (btn.closest("dialog") || document.body).append(f);
+    if (to) to.style.visibility = "hidden";
+    f.animate([
+      { transform: `translate(${a.left + a.width / 2 - x - 44}px, ${a.top + a.height / 2 - y - 44}px) scale(.3)`, opacity: 0 },
+      { opacity: 1, offset: 0.25 },
+      { transform: "rotate(5deg)", opacity: 1 }
+    ], { duration: 480, easing: "cubic-bezier(.3,.8,.3,1)" }).finished.catch(() => {}).then(() => { f.remove(); if (to) to.style.visibility = ""; });
   }
-  function catId(cat) { return "kat-" + (cat.id || slugify(cat.name)); }
-
-  function priceHTML(d, cur) {
-    if (d.sizes && d.sizes.length) {
-      return d.sizes.map(function (s) {
-        return '<span class="price__size"><span class="price__label">' + esc(s.label) + "</span>" + esc(money(s.price, cur)) + "</span>";
-      }).join("");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-save]");
+    if (b) {
+      toggle(b.dataset.save, b);
+      b.closest(".card")?.classList.toggle("is-off", !saved.includes(b.dataset.save));
+      return;
     }
-    return esc(money(d.price, cur));
-  }
-  function plateHTML(d, lazy) {
-    if (isEmpty(d.image)) return "";
-    var img = '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" width="300" height="300" decoding="async"' + (lazy ? ' loading="lazy"' : "") + ">";
-    return d.webp ? '<picture><source srcset="' + esc(d.webp) + '" type="image/webp">' + img + "</picture>" : img;
-  }
+    const p = e.target.closest("[data-photo]");
+    if (p) {
+      const { d } = dishes.get(p.dataset.photo);
+      openSheet($("#photo"), `<div class="sheet__head"><span></span>${closeBtn}</div>${R.photoHTML(d)}<h2 id="photo-name">${R.esc(d.name)}</h2>` +
+        (R.isEmpty(d.description) ? "" : `<p>${R.esc(d.description)}</p>`) +
+        `<div class="sheet__row">${R.priceHTML(d, cur)}<button class="save" type="button" data-save="${p.dataset.photo}">${R.icons.save}</button></div>`);
+      paint();
+    }
+  });
 
-  function renderTabs(menu) {
-    return menu.categories.map(function (cat, i) {
-      return '<a class="cat" href="#' + catId(cat) + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(cat.name) + "</a>";
-    }).join("") + '<span class="cats__indicator" aria-hidden="true"></span>';
-  }
-
-  function renderSections(menu) {
-    var cur = menu.currency || "€", idx = 0;
-    return menu.categories.map(function (cat) {
-      var id = catId(cat);
-      var html = '<section class="section' + (cat.compact ? " section--compact" : "") + '" id="' + id + '" aria-labelledby="' + id + '-t">' +
-        '<h2 class="section__title script reveal" id="' + id + '-t">' + esc(cat.name) + "</h2>" +
-        (cat.note ? '<p class="section__note label reveal">' + esc(cat.note) + "</p>" : "") +
-        '<ul class="dishes">';
-      cat.dishes.forEach(function (d) {
-        var desc = isEmpty(d.description) ? "" : d.description;
-        if (cat.compact) {
-          html += '<li class="row reveal"><span class="row__name">' + esc(d.name) + '</span><span class="row__dots" aria-hidden="true"></span><span class="price">' + priceHTML(d, cur) + "</span></li>";
-          idx++;
-          return;
-        }
-        var hasImg = !isEmpty(d.image);
-        html += '<li class="reveal"><button class="card' + (hasImg ? "" : " card--text") + '" type="button" data-dish="' + (idx++) + '" aria-haspopup="dialog">' +
-          (hasImg ? '<span class="plate">' + plateHTML(d, true) + "</span>" : "") +
-          '<span class="card__body">' +
-            (d.tag ? '<span class="card__tag label">' + esc(d.tag) + "</span>" : "") +
-            '<span class="card__name">' + esc(d.name) + "</span>" +
-            (desc ? '<span class="card__desc">' + esc(desc) + "</span>" : "") +
-            '<span class="card__price price">' + priceHTML(d, cur) + "</span>" +
-          "</span></button></li>";
-      });
-      return html + "</ul></section>";
+  /* ---------- Compare tray ---------- */
+  function cardsHTML(list) {
+    const known = list.map((s) => R.ingredients(dishes.get(s).d)).filter((x) => x.length);
+    const low = (x) => x.toLowerCase();
+    const same = known.length > 1 ? known.map((k) => k.map(low)).reduce((a, b) => a.filter((x) => b.includes(x))) : null;
+    return list.map((slug) => {
+      const { d, c } = dishes.get(slug), what = R.ingredients(d);
+      return `<article class="card"><div class="card__top${R.isEmpty(d.image) ? "" : " card__top--photo"}">${R.photoHTML(d, true) || R.esc(c.name.split("-")[0])}</div>` +
+        `<h3>${R.esc(d.name)}</h3><div class="card__price">${R.priceHTML(d, cur)}</div>` +
+        `<ul class="card__what">` + (what.length
+          ? what.map((w) => `<li${same?.length ? ` class="${same.includes(low(w)) ? "same" : "own"}"` : ""}>${R.esc(w)}</li>`).join("")
+          : "<li class=\"same\">Për përbërësit, pyetni kamerierin.</li>") +
+        `</ul><button class="save" type="button" data-save="${slug}">${R.icons.save}</button></article>`;
     }).join("");
   }
 
-  function jsonLD(menu, site) {
-    var info = menu.info || {};
-    var offer = function (p) { return { "@type": "Offer", price: String(p).replace(",", "."), priceCurrency: "EUR" }; };
-    return {
-      "@context": "https://schema.org",
-      "@type": "Restaurant",
-      "@id": site + "#restaurant",
-      name: "Restaurant & Pizzeria Rio",
-      url: site,
-      image: site + "img/og-image.jpg",
-      logo: site + "img/logo/rio-logo-maroon.png",
-      slogan: "Ku shija takon ambientin",
-      telephone: (info.phones && info.phones[0]) || "+383 49 505 303",
-      address: { "@type": "PostalAddress", streetAddress: "Rruga Beteja e Koshares", addressLocality: "Pejë", addressCountry: "XK" },
-      hasMap: info.mapsUrl || undefined,
-      servesCuisine: ["Pizza", "Italian"],
-      priceRange: "€",
-      openingHoursSpecification: [{
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "07:00", closes: "23:00"
-      }],
-      hasMenu: {
-        "@type": "Menu",
-        url: site,
-        inLanguage: "sq",
-        hasMenuSection: menu.categories.map(function (cat) {
-          return {
-            "@type": "MenuSection",
-            name: cat.name,
-            hasMenuItem: cat.dishes.map(function (d) {
-              var item = { "@type": "MenuItem", name: d.name };
-              if (!isEmpty(d.description)) item.description = d.description;
-              if (d.sizes) item.offers = d.sizes.filter(function (s) { return !isEmpty(s.price); }).map(function (s) { var o = offer(s.price); o.name = s.label; return o; });
-              else if (!isEmpty(d.price)) item.offers = offer(d.price);
-              if (!isEmpty(d.image)) item.image = site + d.image;
-              return item;
-            })
-          };
-        })
-      }
-    };
+  // One set of animations drives everything: tapping plays it, dragging the pile scrubs it, closing plays it backwards.
+  const LENGTH = 520;
+  let anims = [];
+  function buildAnims() {
+    const p = pile.getBoundingClientRect(), px = p.right - 41, py = p.bottom - 51;
+    const make = (el, frames, o = {}) => { const a = el.animate(frames, { duration: LENGTH, fill: "both", easing: "cubic-bezier(.3,.75,.25,1)", ...o }); a.pause(); return a; };
+    anims = [
+      make($(".tray__shade"), [{ opacity: 0 }, { opacity: 1 }]),
+      make($(".tray__bg"), [{ transform: "translateY(100%)" }, { transform: "none" }]),
+      make($(".tray__head"), [{ transform: `translateY(${$(".tray__bg").offsetHeight}px)` }, { transform: "none" }]),
+      ...[...cards.children].slice(0, 6).map((el, i, all) => {
+        const r = el.getBoundingClientRect(), w = r.width;
+        el.style.zIndex = all.length - i;
+        el.style.transformOrigin = `50% ${w / 2}px`;
+        return make(el, [
+          { transform: `translate(${px - r.left - w / 2}px, ${py - r.top - w / 2}px) rotate(${[5, -9, -21][i] ?? -21}deg) scale(${88 / w})`, clipPath: `inset(0 0 ${Math.max(0, r.height - w)}px 0 round 50px)`, opacity: i < 3 ? 1 : 0 },
+          { transform: "none", clipPath: "inset(0 0 0px 0 round 24px)", opacity: 1 }
+        ], { duration: LENGTH - 120, delay: Math.min(i, 3) * 40 });
+      })
+    ];
   }
-
-  var api = { renderTabs: renderTabs, renderSections: renderSections, jsonLD: jsonLD, slugify: slugify };
-  if (typeof module === "object" && module.exports) { module.exports = api; return; }
-
-  /* ================= Browser ================= */
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var state = { menu: null, flat: [] };
-
-  /* ---------- Data ---------- */
-  function embedded() {
-    var el = document.getElementById("menu-data");
-    if (!el) return null;
-    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  const settle = () => { anims.forEach((a) => a.cancel()); anims = []; [...cards.children].forEach((c) => c.removeAttribute("style")); };
+  function run(dir, done) {
+    if (calm.matches) { settle(); done(); return; }
+    anims.forEach((a) => { a.playbackRate = dir; a.play(); });
+    Promise.all(anims.map((a) => a.finished)).then(done, () => {});
   }
-  function fetchJSON() {
-    return fetch("menu.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("menu.json " + r.status);
-      return r.json();
+  function showTray() {
+    cards.innerHTML = cardsHTML(saved) + (saved.length === 1 ? '<p class="card card--next">Ruani edhe një pjatë, që t\'i krahasoni krah për krah.</p>' : "");
+    tray.hidden = false;
+    cards.scrollLeft = 0; cards.scrollTop = 0;
+    paint();
+    pile.style.visibility = "hidden";
+    buildAnims();
+  }
+  function hideTray() {
+    settle();
+    tray.hidden = true;
+    pile.style.visibility = "";
+  }
+  function openTray() { // called with the tray built and somewhere between 0 and open
+    run(1, () => { settle(); });
+    $("#page").inert = true;
+    tray.focus({ preventScroll: true });
+    document.documentElement.style.overflow = "hidden";
+    openLayer(() => {
+      $("#page").inert = false;
+      document.documentElement.style.overflow = "";
+      const gone = !saved.length;
+      if (gone || calm.matches) { hideTray(); paint(); (gone ? $("#menu") : pile).focus({ preventScroll: true }); return; }
+      $$(".card.is-off", cards).forEach((c) => c.remove());
+      cards.scrollLeft = 0;
+      settle();
+      buildAnims();
+      anims.forEach((a) => { a.currentTime = LENGTH; });
+      run(-1, () => { hideTray(); pile.focus({ preventScroll: true }); });
     });
   }
-  function parseCSV(text) {
-    var rows = [], row = [], field = "", q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) {
-        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
-        else field += c;
-      } else if (c === '"') q = true;
-      else if (c === ",") { row.push(field); field = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (c === "\r" && text[i + 1] === "\n") i++;
-        row.push(field); rows.push(row); row = []; field = "";
-      } else field += c;
-    }
-    if (field !== "" || row.length) { row.push(field); rows.push(row); }
-    return rows.filter(function (r) { return r.some(function (x) { return x.trim() !== ""; }); });
-  }
-  // Sheet columns: category, name, description, price, price_l, image
-  // (price_l filled → shown as M / L sizes, like the pizzas)
-  function sheetToMenu(text, base) {
-    var rows = parseCSV(text);
-    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
-    var col = function (n) { return head.indexOf(n); };
-    if (col("category") < 0 || col("name") < 0) throw new Error("sheet headers missing");
-    var cats = [], byName = {};
-    var baseCats = {};
-    (base && base.categories || []).forEach(function (c) { baseCats[c.name] = c; });
-    rows.slice(1).forEach(function (r) {
-      var get = function (n) { var i = col(n); return i < 0 ? "" : (r[i] || "").trim(); };
-      var cn = get("category"), name = get("name");
-      if (!cn || !name) return;
-      if (!byName[cn]) {
-        var b = baseCats[cn] || {};
-        byName[cn] = { id: b.id || slugify(cn), name: cn, note: b.note, compact: b.compact, dishes: [] };
-        cats.push(byName[cn]);
-      }
-      var d = { name: name, description: get("description") };
-      if (get("price_l")) d.sizes = [{ label: "M", price: get("price") }, { label: "L", price: get("price_l") }];
-      else d.price = get("price");
-      if (get("image")) d.image = get("image");
-      byName[cn].dishes.push(d);
-    });
-    if (!cats.length) throw new Error("empty sheet");
-    return { currency: "€", info: base && base.info, categories: cats };
-  }
-  // Keep photo paths detected at build time when fresher data (sheet / menu.json) lacks them.
-  function carryImages(fresh, base) {
-    if (!base) return fresh;
-    var map = {};
-    base.categories.forEach(function (c) { c.dishes.forEach(function (d) { if (d.image) map[slugify(d.name)] = d; }); });
-    fresh.categories.forEach(function (c) { c.dishes.forEach(function (d) {
-      var b = map[slugify(d.name)];
-      if (b && isEmpty(d.image)) { d.image = b.image; if (b.webp) d.webp = b.webp; }
-    }); });
-    return fresh;
-  }
-
-  /* ---------- Render + hydrate ---------- */
-  function flatten(menu) {
-    state.flat = [];
-    menu.categories.forEach(function (c) { c.dishes.forEach(function (d) { state.flat.push({ d: d, c: c }); }); });
-  }
-  function render(menu, already) {
-    state.menu = menu;
-    flatten(menu);
-    if (!already) {
-      $("#cat-track").innerHTML = renderTabs(menu);
-      $("#menu").innerHTML = renderSections(menu);
-    }
-    hydrate();
-  }
-  function hydrate() {
-    document.querySelectorAll(".plate img").forEach(function (img) {
-      if (img.complete && img.naturalWidth) img.classList.add("is-loaded");
-      else {
-        img.addEventListener("load", function () { img.classList.add("is-loaded"); }, { once: true });
-        img.addEventListener("error", function () { var p = img.closest("picture") || img; p.remove(); }, { once: true });
-      }
-    });
-    setupTabs();
-    setupReveal();
-  }
-
-  /* ---------- Reveal-on-scroll ---------- */
-  var io = null;
-  function setupReveal() {
-    var els = document.querySelectorAll(".reveal:not(.is-in)");
-    if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
-    if (io) io.disconnect();
-    var batch = 0, timer = null;
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.style.transitionDelay = Math.min(batch++ * 55, 330) + "ms";
-        en.target.classList.add("is-in");
-        io.unobserve(en.target);
-      });
-      clearTimeout(timer); timer = setTimeout(function () { batch = 0; }, 120);
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
-    els.forEach(function (e) { io.observe(e); });
-  }
-
-  /* ---------- Category tabs ---------- */
-  var tabsBound = false;
-  function setupTabs() {
-    var track = $("#cat-track");
-    var tabs = Array.prototype.slice.call(track.querySelectorAll(".cat"));
-    var bar = track.querySelector(".cats__indicator");
-    var sections = tabs.map(function (t) { return document.getElementById(t.getAttribute("href").slice(1)); });
-    var lock = 0, ticking = false, current = -1;
-
-    function place(i, smooth) {
-      var t = tabs[i]; if (!t) return;
-      bar.style.width = (t.offsetWidth - 24) + "px";
-      bar.style.transform = "translateX(" + (t.offsetLeft + 12) + "px)";
-      track.scrollTo({ left: t.offsetLeft - (track.clientWidth - t.offsetWidth) / 2, behavior: smooth && !reduceMotion ? "smooth" : "auto" });
-    }
-    function setActive(i, smooth) {
-      if (i === current) return;
-      current = i;
-      tabs.forEach(function (t, j) { if (j === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
-      place(i, smooth);
-    }
-    function onScroll() {
-      ticking = false;
-      if (Date.now() < lock) return;
-      var line = $(".cats").offsetHeight + 32, active = 0;
-      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) active = i; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
-      setActive(active, true);
-    }
-    state.onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
-    if (!tabsBound) {
-      tabsBound = true;
-      window.addEventListener("scroll", function () { state.onScroll(); }, { passive: true });
-      window.addEventListener("resize", function () { state.onScroll(); current = -1; state.onScroll(); });
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function (e) {
-        e.preventDefault();
-        lock = Date.now() + 800;
-        setActive(i, true);
-        var y = sections[i].getBoundingClientRect().top + window.scrollY - $(".cats").offsetHeight + 1;
-        window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
-        history.replaceState(null, "", "#" + sections[i].id);
-      });
-    });
-    requestAnimationFrame(function () { bar.classList.add("is-ready"); current = -1; onScroll(); if (current < 0) setActive(0, false); });
-  }
-
-  /* ---------- Bottom sheet ---------- */
-  var sheet = $("#sheet");
-  var native = typeof sheet.showModal === "function";
-  var viaHistory = false, closing = false;
-
-  function openDish(entry) {
-    var d = entry.d, cat = entry.c;
-    var cur = state.menu.currency || "€";
-    var plate = $("#sheet-plate");
-    plate.innerHTML = plateHTML(d, false);
-    plate.hidden = isEmpty(d.image);
-    var img = plate.querySelector("img");
-    if (img) { img.onload = function () { img.classList.add("is-loaded"); }; if (img.complete && img.naturalWidth) img.classList.add("is-loaded"); }
-    $("#sheet-cat").textContent = cat.name + (cat.note ? " · " + cat.note : "");
-    $("#sheet-name").textContent = d.name;
-    $("#sheet-desc").textContent = isEmpty(d.description) ? "" : d.description;
-    $("#sheet-price").innerHTML = '<span class="price">' + priceHTML(d, cur) + "</span>";
-    sheet.classList.remove("is-closing");
-    if (native) sheet.showModal(); else sheet.setAttribute("open", "");
-    history.pushState({ sheet: true }, ""); // phone back gesture closes the sheet
-    viaHistory = true;
-  }
-  function closeSheet(fromPop) {
-    if (!sheet.open || closing) return;
-    var done = function () {
-      closing = false;
-      sheet.classList.remove("is-closing");
-      if (native) sheet.close(); else sheet.removeAttribute("open");
-    };
-    if (reduceMotion) done(); else { closing = true; sheet.classList.add("is-closing"); setTimeout(done, 200); }
-    if (viaHistory && !fromPop) history.back();
-    viaHistory = false;
-  }
-  document.addEventListener("click", function (e) {
-    var card = e.target.closest && e.target.closest(".card");
-    if (card && state.flat[+card.dataset.dish]) openDish(state.flat[+card.dataset.dish]);
+  tray.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeLayer(); });
+  addEventListener("keydown", (e) => {
+    if (tray.hidden || !layers.length) return;
+    if (e.key === "Escape") closeLayer();
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") cards.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 180, behavior: "smooth" });
   });
-  sheet.addEventListener("click", function (e) {
-    if (e.target === sheet || e.target.closest("[data-close]")) closeSheet(false);
-  });
-  sheet.addEventListener("cancel", function (e) { e.preventDefault(); closeSheet(false); });
-  window.addEventListener("popstate", function () { closeSheet(true); });
+  $(".tray__head [data-close]").innerHTML = R.icons.close;
+  $("#clear").addEventListener("click", () => { saved = []; store(); paint(); $$(".card", cards).forEach((c) => c.classList.add("is-off")); });
 
-  /* ---------- Info from data ---------- */
-  function applyInfo(info) {
-    if (!info) return;
-    if (!isEmpty(info.hours)) $("#hours").textContent = info.hours;
-    if (info.phones && info.phones.length) {
-      $("#phones").innerHTML = info.phones.map(function (p) { return '<a href="tel:' + esc(p.replace(/[^\d+]/g, "")) + '">' + esc(p) + "</a>"; }).join("<br>");
+  // Pull the pile out from the edge, or tap it.
+  let drag = null, dragged = false;
+  pile.addEventListener("pointerdown", (e) => { if (e.button || !tray.hidden) return; drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, on: false, p: 0 }; dragged = false; pile.setPointerCapture(e.pointerId); });
+  pile.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = drag.x - e.clientX;
+    if (!drag.on) {
+      if (dx < 8 || dx < Math.abs(e.clientY - drag.y)) return;
+      drag.on = dragged = true;
+      showTray();
     }
-    if (isEmpty(info.delivery)) $("#delivery-row").hidden = true; else $("#delivery").textContent = info.delivery;
-    if (!isEmpty(info.mapsUrl)) $("#maps-link").href = info.mapsUrl;
-    if (!isEmpty(info.mapEmbedUrl) && $("#map").getAttribute("src") !== info.mapEmbedUrl) $("#map").src = info.mapEmbedUrl;
-  }
-
-  /* ---------- Boot ---------- */
-  var base = embedded();
-  if (base) { render(base, true); }
-
-  var fresh = CONFIG.SHEET_CSV_URL
-    ? fetch(CONFIG.SHEET_CSV_URL, { cache: "no-cache" })
-        .then(function (r) { if (!r.ok) throw new Error("sheet " + r.status); return r.text(); })
-        .then(function (t) { return sheetToMenu(t, base); })
-        .catch(function (e) { console.warn("Google Sheet unavailable:", e); return base || fetchJSON(); })
-    : (base ? Promise.resolve(null) : fetchJSON());
-
-  fresh.then(function (m) {
-    if (!m) return;
-    m = carryImages(m, base);
-    if (!m.info && base) m.info = base.info;
-    if (!base || JSON.stringify(m.categories) !== JSON.stringify(base.categories)) render(m, false);
-    applyInfo(m.info);
-  }).catch(function (e) {
-    console.error(e);
-    if (!base) $("#menu").innerHTML = '<p class="menu__loading label">Menuja nuk u ngarkua. Ju lutemi rifreskoni faqen.</p>';
+    drag.p = Math.max(0, Math.min(1, dx / (Math.min(innerWidth, 600) * 0.6)));
+    anims.forEach((a) => { a.currentTime = drag.p * LENGTH; });
   });
+  const drop = (e) => {
+    if (!drag) return;
+    const { on, p, t } = drag;
+    drag = null;
+    if (!on) return;
+    if (e.type === "pointerup" && (p > 0.3 || (p > 0.08 && e.timeStamp - t < 250))) openTray();
+    else run(-1, hideTray);
+  };
+  pile.addEventListener("pointerup", drop);
+  pile.addEventListener("pointercancel", drop);
+  pile.addEventListener("click", () => { if (dragged) { dragged = false; return; } if (tray.hidden && saved.length) { showTray(); openTray(); } });
+
+  /* ---------- Start ---------- */
+  function start() {
+    sections = $$(".section");
+    active = -1;
+    readScroll();
+    edge();
+    paint();
+  }
+  $("#tip").innerHTML = R.icons.save + "<span>Ruani pjatat që ju pëlqejnë dhe krahasojini krah për krah.</span>";
+  $("#tip").hidden = saved.length > 0;
+  start();
+
+  // Optional: prices from a Google Sheet (restaurant.json → sheetCsvUrl). If it fails, the baked menu stays.
+  if (site.sheetCsvUrl) {
+    const s = document.createElement("script");
+    s.src = "sheet.js";
+    s.onload = () => window.loadSheet(site.sheetCsvUrl, site.menu).then((menu) => {
+      site.menu = menu;
+      index(menu);
+      saved = saved.filter((x) => dishes.has(x));
+      $("#sections").innerHTML = R.renderSections(menu);
+      $("#index ul").innerHTML = R.renderIndex(menu);
+      track.innerHTML = R.renderTabs(menu);
+      start();
+    }).catch((e) => console.warn("Google Sheet unavailable:", e));
+    document.head.append(s);
+  }
 })();

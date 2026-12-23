@@ -1,21 +1,19 @@
-// Bakes menu.json into index.html (category tabs, dish cards, embedded data, schema.org JSON-LD).
-// The page then shows the full menu instantly, without waiting for JavaScript, and search engines
-// can read every dish and price. It also auto-detects dish photos in img/dishes/<slug>.png|.webp.
+// Bakes restaurant.json + menu.json into index.html, so the whole menu shows before any
+// JavaScript runs and search engines can read every dish and price.
+// Dish photos are picked up by name: img/dishes/<slug>.png (+ .webp, + small/<slug>.webp).
 //
 //   node tools/prerender.js
 //
-// Runs automatically on every deploy (.github/workflows/pages.yml). Safe to run repeatedly.
+// Runs on every deploy (.github/workflows/pages.yml). Safe to run repeatedly.
 const fs = require("fs");
 const path = require("path");
-const R = require("../app.js");
+const R = require("../render.js");
 
-const SITE = "https://rio.rrjetiagency.com/";
-const root = path.join(__dirname, "..");
-const file = (p) => path.join(root, p);
+const file = (p) => path.join(__dirname, "..", p);
+const read = (p) => JSON.parse(fs.readFileSync(file(p), "utf8"));
+const restaurant = read("restaurant.json");
+const menu = read("menu.json");
 
-const menu = JSON.parse(fs.readFileSync(file("menu.json"), "utf8"));
-
-// Photos: if a dish has no "image", look for img/dishes/<slug>.(png|jpg|webp)
 let photos = 0;
 for (const cat of menu.categories) {
   if (cat.compact) continue;
@@ -25,20 +23,25 @@ for (const cat of menu.categories) {
       const found = ["png", "jpg", "jpeg", "webp"].map((e) => `img/dishes/${slug}.${e}`).find((p) => fs.existsSync(file(p)));
       if (found) d.image = found;
     }
-    if (d.image && !d.webp && !/\.webp$/i.test(d.image)) {
-      const w = d.image.replace(/\.(png|jpe?g)$/i, ".webp");
-      if (fs.existsSync(file(w))) d.webp = w;
-    }
-    if (d.image) photos++;
+    if (!d.image) continue;
+    photos++;
+    const webp = d.image.replace(/\.(png|jpe?g)$/i, ".webp"), small = `img/dishes/small/${slug}.webp`;
+    if (!d.webp && fs.existsSync(file(webp))) d.webp = webp;
+    if (fs.existsSync(file(small))) d.small = small;
   }
 }
+if (restaurant.heroPhoto && !fs.existsSync(file(restaurant.heroPhoto + ".webp"))) delete restaurant.heroPhoto;
 
-const safeJSON = (o, pretty) => JSON.stringify(o, null, pretty ? 2 : 0).replace(/</g, "\\u003c");
+const data = JSON.stringify({ id: restaurant.id, sheetCsvUrl: restaurant.sheetCsvUrl || undefined, menu }).replace(/</g, "\\u003c");
 const blocks = {
+  HEAD: R.renderHead(restaurant, menu),
+  HERO: R.renderHero(restaurant),
+  INDEX: R.renderIndex(menu),
   TABS: R.renderTabs(menu),
   SECTIONS: R.renderSections(menu),
-  DATA: `<script id="menu-data" type="application/json">${safeJSON(menu)}</script>`,
-  JSONLD: `<script type="application/ld+json">${safeJSON(R.jsonLD(menu, SITE))}</script>`,
+  INFO: R.renderInfo(restaurant, menu),
+  FOOTER: R.renderFooter(restaurant),
+  DATA: `<script id="menu-data" type="application/json">${data}</script>`,
 };
 
 let html = fs.readFileSync(file("index.html"), "utf8");
@@ -49,11 +52,9 @@ for (const [k, v] of Object.entries(blocks)) {
 }
 fs.writeFileSync(file("index.html"), html);
 
-// Keep the sitemap's lastmod current
-const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(file("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>${restaurant.url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 </urlset>
 `);
 

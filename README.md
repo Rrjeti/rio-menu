@@ -3,19 +3,24 @@
 Mobile-first QR menu for **Restaurant & Pizzeria Rio** (Rruga Beteja e Koshares, Pejë).
 Live: **https://rio.rrjetiagency.com**. Built by [Rrjeti Agency](https://rrjetiagency.com).
 
-Plain HTML/CSS/JS, with no framework and no dependencies. The menu lives in `menu.json`. On every push,
-a GitHub Action bakes it into `index.html` (instant first paint, full SEO) and deploys to GitHub Pages.
+Plain HTML/CSS/JS, with no framework and no dependencies. On every push to `main`, a GitHub Action bakes
+`restaurant.json` and `menu.json` into `index.html` (instant first paint, full SEO) and deploys to GitHub Pages.
 
 ```
-index.html  styles.css  app.js  menu.json      the site
-img/dishes/        dish photos (auto-detected by name)
-img/logo/          Rio logo (white / maroon), R mark for icons
-img/               favicons, app icons, og-image.jpg (WhatsApp/Instagram preview)
-fonts/             Montserrat + Mrs Saint Delafield (self-hosted WOFF2)
-qr/                rio-menu-qr.svg / .png, table-sticker.pdf
-tools/             prerender.js, build-assets.js, make-qr.py, sheet-template.csv
-.github/workflows/pages.yml   build + deploy
+restaurant.json    name, texts, address, logo files, SEO, "made by" line     ┐
+menu.json          sections, dishes, prices, hours, phones                   │ the restaurant
+theme.css          fonts and colours                                         │
+img/  fonts/  qr/  logo, dish photos, icons, share image, table sticker      ┘
+index.html  styles.css  render.js  app.js  sheet.js                          the menu itself
+tools/             prerender.js, small-photos.py, build-assets.js, make-qr.py, sheet-template.csv
 ```
+
+**For another restaurant:** copy the repo, replace the files marked "the restaurant", set a new `id` in
+`restaurant.json` (saved dishes are stored under it), run `node tools/prerender.js`. The code needs no edits.
+
+What guests can do: jump to any section (list on the first screen, bar on top, "Kategoritë" button),
+save dishes with the bookmark, and pull or tap the pile at the right edge to see them side by side.
+Ingredients that differ between the saved dishes are in bold. Saved dishes stay on the guest's phone only.
 
 ## Preview locally
 
@@ -37,12 +42,12 @@ Edit `menu.json`, either on github.com with the pencil icon or locally, and comm
 ```
 
 - Use `price` for a single price, or `sizes` for M/L. Prices are strings, shown as written plus " €".
-- `description` is optional. `tag` (e.g. `"E preferuara e stafit"`) is an optional small label above the name.
-- A category's `note` (e.g. `"M 28 cm · L 33 cm"`) shows under the title. `"compact": true` shows the category as a simple price list without plates (used for Sosrat).
+- `description` is the ingredients, separated by commas. Leave it empty if they aren't confirmed: the compare view then says to ask the waiter. `tag` (e.g. `"E preferuara e stafit"`) is an optional small label above the name.
+- A category's `note` (e.g. `"M 28 cm · L 33 cm"`) shows under the title. `"compact": true` shows the category as a simple price list without photos or saving (used for Sosrat).
 - Dishes and categories appear in the order written.
 - `info` holds the hours, phones, delivery line, Google Maps link and map embed (see below).
 
-If you edit locally and want to preview the baked version, run `node tools/prerender.js`. You don't have to, because the deploy runs it, and the page also loads `menu.json` by itself.
+If you edit locally, run `node tools/prerender.js` to see the change. On `main` the deploy does it for you.
 
 ## Adding dish photos
 
@@ -50,11 +55,14 @@ If you edit locally and want to preview the baked version, run `node tools/prere
 2. Name the file after the dish name: lowercase, `ë→e`, `ç→c`, spaces to `-`.
    *Pizza me mish bifteku* becomes `img/dishes/pizza-me-mish-bifteku.png`, and *Sallatë Rio* becomes `img/dishes/sallate-rio.png`.
 3. Optionally add a WebP next to it (`pizza-me-mish-bifteku.webp`, ~70% smaller): `cwebp -q 82 -alpha_q 90 in.png -o out.webp`
-4. Commit. The deploy detects the photo automatically, with no `menu.json` change needed. Dishes without a photo keep the cream placeholder plate.
+4. Run `python3 tools/small-photos.py` for the small list-size copy (keeps the page fast with many photos).
+5. Commit. The deploy detects the photo automatically, with no `menu.json` change needed. Dishes without a photo show as text.
+
+The big photo on the first screen is `heroPhoto` in `restaurant.json` (path without extension). Remove the line to show none.
 
 ## Map
 
-The page embeds a Google map, filtered to match the dark theme. For the exact pin:
+The page embeds a Google map, in grey to match the page. For the exact pin:
 Google Maps → search the restaurant → **Share → Embed a map → Copy HTML**. Take just the `src="…"` URL and paste it into `info.mapEmbedUrl` in `menu.json`.
 The "Hap në Google Maps" button uses `info.mapsUrl` (currently the restaurant's share link).
 
@@ -62,7 +70,7 @@ The "Hap në Google Maps" button uses `info.mapsUrl` (currently the restaurant's
 
 1. Create a Sheet with the headers `category,name,description,price,price_l,image`. Import `tools/sheet-template.csv` as a starting point. Fill `price_l` only for M/L items: `price` becomes M and `price_l` becomes L.
 2. **File → Share → Publish to web**, choose the tab and **Comma-separated values (.csv)**, then click Publish and copy the link.
-3. Paste it into `SHEET_CSV_URL` at the top of `app.js` and commit.
+3. Paste it into `sheetCsvUrl` in `restaurant.json` and commit.
 
 Rio can then edit the Sheet, and changes show within about 5 minutes. If the Sheet can't be loaded, the page shows the menu built from `menu.json`.
 Note: search engines and link previews read the baked `menu.json` version. Copy big changes back into `menu.json` occasionally.
