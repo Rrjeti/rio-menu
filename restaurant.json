@@ -4,19 +4,18 @@
   "shortName": "Rio",
   "url": "https://rio.rrjetiagency.com/",
   "sheetCsvUrl": "",
-  "tagline": "Ku shija takon ambientin",
+  "title": "Menu",
   "since": "23 vjet në zemër të Pejës",
   "themeColor": "#FFFFFF",
   "logo": {
     "dark": { "src": "img/logo/rio-logo-maroon.png", "webp": "img/logo/rio-logo-maroon.webp", "width": 640, "height": 244 },
     "light": { "src": "img/logo/rio-logo-white.png", "webp": "img/logo/rio-logo-white.webp", "width": 640, "height": 244 }
   },
-  "heroPhoto": "img/dishes/pizza-me-mish-bifteku",
   "address": { "street": "Rruga Beteja e Koshares", "city": "Pejë", "country": "XK" },
   "seo": {
     "title": "Rio — Menu | Restaurant & Pizzeria, Pejë",
     "description": "Menuja e Restaurant & Pizzeria Rio në Pejë: pizza, special pizza, risotto, makarona, sallata dhe sandwich, me çmime. Hapur 07:00 – 23:00, dërgesë falas. Tel. +383 49 505 303.",
-    "shareText": "Ku shija takon ambientin. Shiko menunë me çmime.",
+    "shareText": "Shiko menunë me çmime.",
     "shareImage": "img/og-image.jpg",
     "geo": "Pejë, Kosovë",
     "cuisine": ["Pizza", "Italian"],

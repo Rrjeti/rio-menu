@@ -36,6 +36,7 @@
     el.addEventListener("cancel", (e) => { e.preventDefault(); closeLayer(); });
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) closeLayer(); });
   });
+  const ASK = "Për përbërësit, pyetni kamerierin.";
   const closeBtn = `<button class="iconbtn" type="button" data-close aria-label="Mbyll">${R.icons.close}</button>`;
 
   /* ---------- Sections: bar, list, jumping ---------- */
@@ -90,8 +91,6 @@
   jump.addEventListener("click", () => openSheet($("#cats"),
     `<div class="sheet__head">Kategoritë${closeBtn}</div><ul>` + site.menu.categories.map((c, i) =>
       `<li><a href="#${R.catId(c)}"${i === active ? ' aria-current="true"' : ""}>${R.esc(c.name)}<span>${R.esc(from(c))}</span></a></li>`).join("") + "</ul>"));
-  // The first screen already lists every section, so the button waits until that list is gone.
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => jump.classList.toggle("is-away", e.isIntersecting || e.boundingClientRect.top > 0)).observe($("#index"));
 
   /* ---------- Saved dishes ---------- */
   const KEY = `menu:${site.id}:saved`;
@@ -149,12 +148,13 @@
       b.closest(".card")?.classList.toggle("is-off", !saved.includes(b.dataset.save));
       return;
     }
-    const p = e.target.closest("[data-photo]");
-    if (p) {
-      const { d } = dishes.get(p.dataset.photo);
-      openSheet($("#photo"), `<div class="sheet__head"><span></span>${closeBtn}</div>${R.photoHTML(d)}<h2 id="photo-name">${R.esc(d.name)}</h2>` +
-        (R.isEmpty(d.description) ? "" : `<p>${R.esc(d.description)}</p>`) +
-        `<div class="sheet__row">${R.priceHTML(d, cur)}<button class="save" type="button" data-save="${p.dataset.photo}">${R.icons.save}</button></div>`);
+    const o = e.target.closest("[data-open]");
+    if (o) {
+      const slug = o.dataset.open, { d } = dishes.get(slug), photo = R.photoHTML(d);
+      const name = `<h2 id="dish-name">${R.esc(d.name)}</h2>`;
+      openSheet($("#dish"), `<div class="sheet__head">${photo ? "<span></span>" : name}${closeBtn}</div>${photo ? photo + name : ""}` +
+        `<p>${R.esc(R.isEmpty(d.description) ? ASK : d.description)}</p>` +
+        `<div class="sheet__row">${R.priceHTML(d, cur)}<button class="save" type="button" data-save="${slug}">${R.icons.save}</button></div>`);
       paint();
     }
   });
@@ -170,7 +170,7 @@
         `<h3>${R.esc(d.name)}</h3><div class="card__price">${R.priceHTML(d, cur)}</div>` +
         `<ul class="card__what">` + (what.length
           ? what.map((w) => `<li${same?.length ? ` class="${same.includes(low(w)) ? "same" : "own"}"` : ""}>${R.esc(w)}</li>`).join("")
-          : "<li class=\"same\">Për përbërësit, pyetni kamerierin.</li>") +
+          : "<li class=\"same\">" + ASK + "</li>") +
         `</ul><button class="save" type="button" data-save="${slug}">${R.icons.save}</button></article>`;
     }).join("");
   }
@@ -289,7 +289,6 @@
       index(menu);
       saved = saved.filter((x) => dishes.has(x));
       $("#sections").innerHTML = R.renderSections(menu);
-      $("#index ul").innerHTML = R.renderIndex(menu);
       track.innerHTML = R.renderTabs(menu);
       start();
     }).catch((e) => console.warn("Google Sheet unavailable:", e));

@@ -32,7 +32,6 @@
 
   const logoHTML = (l, alt, eager) => `<picture><source srcset="${esc(l.webp)}" type="image/webp"><img src="${esc(l.src)}" alt="${esc(alt)}" width="${l.width}" height="${l.height}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
 
-  const renderIndex = (menu) => menu.categories.map((c) => `<li><a href="#${catId(c)}">${esc(c.name)}</a></li>`).join("");
   const renderTabs = (menu) => menu.categories.map((c, i) => `<a href="#${catId(c)}"${i ? "" : ' aria-current="true"'}>${esc(c.name)}</a>`).join("");
 
   function renderSections(menu) {
@@ -42,9 +41,9 @@
       const rows = c.dishes.map((d) => {
         const slug = slugify(d.name), has = !isEmpty(d.image) && !c.compact;
         return `<li class="dish${has ? " dish--photo" : ""}" data-dish="${slug}">` +
-          `<div class="dish__text">${d.tag ? `<p class="dish__tag">${esc(d.tag)}</p>` : ""}<h3>${esc(d.name)}</h3>` +
+          `<div class="dish__text">${d.tag ? `<p class="dish__tag">${esc(d.tag)}</p>` : ""}<h3>${c.compact ? esc(d.name) : `<button class="dish__open" type="button" data-open="${slug}" aria-haspopup="dialog">${esc(d.name)}</button>`}</h3>` +
           (isEmpty(d.description) ? "" : `<p>${esc(d.description)}</p>`) + "</div>" +
-          (has ? `<button class="dish__photo" type="button" data-photo="${slug}" aria-label="Shiko foton: ${esc(d.name)}">${photoHTML(d, true, true)}</button>` : "") +
+          (has ? `<div class="dish__photo" aria-hidden="true">${photoHTML(d, true, true)}</div>` : "") +
           `<div class="dish__price">${priceHTML(d, cur)}</div>` +
           (c.compact ? "" : `<button class="save" type="button" data-save="${slug}" aria-pressed="false" aria-label="Ruaj: ${esc(d.name)}">${icons.save}</button>`) + "</li>";
       }).join("");
@@ -53,12 +52,8 @@
     }).join("");
   }
 
-  function renderHero(r) {
-    const p = r.heroPhoto;
-    return `<h1 class="hero__logo">${logoHTML(r.logo.dark, `${r.name}, ${r.address.city}`, true)}</h1>` +
-      `<p class="hero__tagline">${esc(r.tagline)}</p><p class="hero__since">${esc(r.since)}</p>` +
-      (p ? `<div class="hero__photo" aria-hidden="true"><picture><source srcset="${esc(p)}.webp" type="image/webp"><img src="${esc(p)}.png" alt="" width="800" height="800" fetchpriority="high"></picture></div>` : "");
-  }
+  const renderHero = (r) => `<h1><span class="hero__logo">${logoHTML(r.logo.dark, `${r.name}, ${r.address.city}`, true)}</span> <span class="hero__title">${esc(r.title)}</span></h1>` +
+    (isEmpty(r.since) ? "" : `<p class="hero__since">${esc(r.since)}</p>`);
 
   function renderInfo(r, menu) {
     const i = menu.info || {}, tel = (p) => "tel:" + p.replace(/[^\d+]/g, "");
@@ -84,7 +79,7 @@
     const offer = (p, name) => ({ "@type": "Offer", ...(name && { name }), price: String(p).replace(",", "."), priceCurrency: "EUR" });
     return {
       "@context": "https://schema.org", "@type": "Restaurant", "@id": r.url + "#restaurant",
-      name: r.name, url: r.url, image: r.url + s.shareImage, logo: r.url + r.logo.dark.src, slogan: r.tagline,
+      name: r.name, url: r.url, image: r.url + s.shareImage, logo: r.url + r.logo.dark.src,
       telephone: i.phones?.[0],
       address: { "@type": "PostalAddress", streetAddress: r.address.street, addressLocality: r.address.city, addressCountry: r.address.country },
       hasMap: i.mapsUrl || undefined, servesCuisine: s.cuisine, priceRange: "€",
@@ -108,11 +103,10 @@
       og("type", "restaurant.restaurant"), og("site_name", r.name), og("title", s.title), og("description", s.shareText), og("url", r.url),
       og("image", r.url + s.shareImage), og("image:width", 1200), og("image:height", 630), og("image:alt", `${r.name}, ${r.address.city}`), og("locale", "sq_AL"),
       m("twitter:card", "summary_large_image"),
-      r.heroPhoto ? `<link rel="preload" href="${esc(r.heroPhoto)}.webp" as="image" type="image/webp">` : "",
       `<script type="application/ld+json">${JSON.stringify(jsonLD(r, menu)).replace(/</g, "\\u003c")}</script>`
-    ].filter(Boolean).join("\n  ");
+    ].join("\n  ");
   }
 
-  const api = { esc, isEmpty, slugify, money, catId, ingredients, icons, priceHTML, photoHTML, renderHead, renderHero, renderIndex, renderTabs, renderSections, renderInfo, renderFooter };
+  const api = { esc, isEmpty, slugify, money, catId, ingredients, icons, priceHTML, photoHTML, renderHead, renderHero, renderTabs, renderSections, renderInfo, renderFooter };
   if (typeof module === "object" && module.exports) module.exports = api; else root.MenuRender = api;
 })(this);

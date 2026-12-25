@@ -30,13 +30,11 @@ for (const cat of menu.categories) {
     if (fs.existsSync(file(small))) d.small = small;
   }
 }
-if (restaurant.heroPhoto && !fs.existsSync(file(restaurant.heroPhoto + ".webp"))) delete restaurant.heroPhoto;
 
 const data = JSON.stringify({ id: restaurant.id, sheetCsvUrl: restaurant.sheetCsvUrl || undefined, menu }).replace(/</g, "\\u003c");
 const blocks = {
   HEAD: R.renderHead(restaurant, menu),
   HERO: R.renderHero(restaurant),
-  INDEX: R.renderIndex(menu),
   TABS: R.renderTabs(menu),
   SECTIONS: R.renderSections(menu),
   INFO: R.renderInfo(restaurant, menu),

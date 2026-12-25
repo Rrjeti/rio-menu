@@ -58,7 +58,7 @@ If you edit locally, run `node tools/prerender.js` to see the change. On `main` 
 4. Run `python3 tools/small-photos.py` for the small list-size copy (keeps the page fast with many photos).
 5. Commit. The deploy detects the photo automatically, with no `menu.json` change needed. Dishes without a photo show as text.
 
-The big photo on the first screen is `heroPhoto` in `restaurant.json` (path without extension). Remove the line to show none.
+The first screen shows the logo, `title` and `since` from `restaurant.json`.
 
 ## Map
 
