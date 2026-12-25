@@ -294,6 +294,59 @@
       ]
     },
     {
+      "id": "pjata-me-mish",
+      "name": "Pjata me mish",
+      "dishes": [
+        {
+          "name": "Biftek",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "File pule",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Skënderbeg Rio",
+          "description": "",
+          "price": "TODO"
+        }
+      ]
+    },
+    {
+      "id": "tradicionale",
+      "name": "Tradicionale",
+      "dishes": [
+        {
+          "name": "Fli tradicionale",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Ajkë tradicionale",
+          "description": "",
+          "price": "TODO"
+        }
+      ]
+    },
+    {
+      "id": "paragjelle",
+      "name": "Paragjellë",
+      "dishes": [
+        {
+          "name": "Brusketa",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Kërpudha",
+          "description": "",
+          "price": "TODO"
+        }
+      ]
+    },
+    {
       "id": "sallata",
       "name": "Sallata",
       "dishes": [
