@@ -54,7 +54,7 @@ svg { display: block; fill: none; }
 .tip { display: flex; align-items: center; gap: 12px; padding: 22px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
 .tip svg { flex: none; color: var(--ink); }
 .section { padding-top: 56px; }
-.section > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; padding-bottom: 12px; }
+.section > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 16px; padding-bottom: 12px; }
 .section h2 { font: 400 clamp(58px, 17vw, 84px)/1.05 var(--script); padding: 0 .12em 0 .04em; margin-left: -.04em; }
 .section > header p { font-size: 14px; color: var(--ink-soft); }
 
