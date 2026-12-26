@@ -239,6 +239,7 @@
     {
       "id": "makaroni-spaghetti",
       "name": "Makaroni-Spaghetti",
+      "note": "Të gjitha pastat mund t'i porosisni si makaroni ose si spageti",
       "dishes": [
         {
           "name": "Bolognese",
