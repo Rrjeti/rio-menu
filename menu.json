@@ -47,7 +47,7 @@
         },
         {
           "name": "Pizza funghi",
-          "description": "Sos domatesh, kaqkavall, këpurdha, origano",
+          "description": "Sos domatesh, kaqkavall, kërpudha, origano",
           "sizes": [
             {
               "label": "M",
@@ -89,7 +89,7 @@
         },
         {
           "name": "Pizza italiane",
-          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha, origano",
+          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, origano",
           "sizes": [
             {
               "label": "M",
@@ -117,7 +117,7 @@
         },
         {
           "name": "Pizza shtëpie",
-          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha, speca, qepë, origano",
+          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, speca, qepë, origano",
           "sizes": [
             {
               "label": "M",
@@ -131,7 +131,7 @@
         },
         {
           "name": "Pizza vegjitariana",
-          "description": "Sos domatesh, kaqkavall, këpurdha, speca, qepë, domate e freskët, origano",
+          "description": "Sos domatesh, kaqkavall, kërpudha, speca, qepë, domate e freskët, origano",
           "sizes": [
             {
               "label": "M",
@@ -156,6 +156,31 @@
               "price": "5.50"
             }
           ]
+        },
+        {
+          "name": "Pizza napoli",
+          "description": "Sos domatesh, kaqkavall, kërpudha, speca",
+          "price": "4.50"
+        },
+        {
+          "name": "Pizza calzone",
+          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha",
+          "price": "4.50"
+        },
+        {
+          "name": "Pizza stagioni",
+          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, speca",
+          "price": "5.00"
+        },
+        {
+          "name": "Pizza diavola",
+          "description": "Sos domatesh, kaqkavall, proshutë, qepë, spec i djegës",
+          "price": "5.00"
+        },
+        {
+          "name": "Pizza Rio",
+          "description": "Sos domatesh, kaqkavall, mish i thatë, kërpudha, speca, qepë",
+          "price": "5.50"
         }
       ]
     },
@@ -243,27 +268,42 @@
       "dishes": [
         {
           "name": "Bolognese",
-          "description": "",
+          "description": "Mish i bluar, qepë, domate të freskëta",
           "price": "4.50"
         },
         {
           "name": "Napoli",
-          "description": "",
+          "description": "Sos domatesh, purrinj",
+          "price": "4.50"
+        },
+        {
+          "name": "Quattro formaggi",
+          "description": "Katër lloje djathi",
           "price": "4.50"
         },
         {
           "name": "Carbonara",
-          "description": "",
+          "description": "Salcë e bardhë, mish i tharë, vezë",
+          "price": "4.50"
+        },
+        {
+          "name": "Funghi",
+          "description": "Salcë e bardhë, kërpudha",
           "price": "4.50"
         },
         {
           "name": "Spinachi",
-          "description": "",
+          "description": "Salcë e bardhë, spinaq",
           "price": "4.50"
         },
         {
+          "name": "Me kocka bifteku",
+          "description": "Salcë domatesh, spec i djegës, origano",
+          "price": "9.50"
+        },
+        {
           "name": "Fruta di mare",
-          "description": "",
+          "description": "Fruta deti, qepë, speca, domate",
           "price": "9.50"
         }
       ]
@@ -299,19 +339,196 @@
       "name": "Pjata me mish",
       "dishes": [
         {
-          "name": "Biftek",
+          "name": "Speca në tavë me kajmak",
           "description": "",
-          "price": "TODO"
+          "price": "6.00"
         },
         {
-          "name": "File pule",
+          "name": "Stek pule",
           "description": "",
-          "price": "TODO"
+          "price": "6.00",
+          "tag": "Komplet"
         },
         {
           "name": "Skënderbeg Rio",
           "description": "",
+          "price": "8.50",
+          "tag": "Komplet"
+        },
+        {
+          "name": "Mish në tavë",
+          "description": "",
+          "price": "7.00"
+        },
+        {
+          "name": "Mish në avull",
+          "description": "",
+          "price": "8.50",
+          "tag": "Komplet"
+        },
+        {
+          "name": "Medalion natyral",
+          "description": "",
+          "price": "9.50",
+          "tag": "Komplet"
+        },
+        {
+          "name": "Medalion me salcë të bardhë",
+          "description": "",
           "price": "TODO"
+        },
+        {
+          "name": "Biftek natyral",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Biftek me kërpudha",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Biftek me salcë të bardhë",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Biftek me salcë spinaqi",
+          "description": "",
+          "price": "TODO"
+        },
+        {
+          "name": "Specialitet me 3 lloje mishi",
+          "description": "",
+          "price": "15.00"
+        }
+      ]
+    },
+    {
+      "id": "omleta",
+      "name": "Omëleta",
+      "dishes": [
+        {
+          "name": "Omëletë natyrale",
+          "description": "Vezë, sallatë",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë me kaqkavall",
+          "description": "Vezë, sallatë, kaqkavall",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë me kërpudha",
+          "description": "Vezë, sallatë, kërpudha",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë me proshutë",
+          "description": "Vezë, sallatë, proshutë",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë me sallam",
+          "description": "Vezë, sallatë, sallam",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë vegjetariane",
+          "description": "Vezë, sallatë, domate, speca, qepë",
+          "price": "3.50"
+        },
+        {
+          "name": "Omëletë proshuto funghi",
+          "description": "Vezë, sallatë, proshutë, kërpudha",
+          "price": "4.50"
+        },
+        {
+          "name": "Omëletë Rio",
+          "description": "Proshutë, vezë, sallatë, sallam, kaqkavall",
+          "price": "4.50"
+        }
+      ]
+    },
+    {
+      "id": "supa",
+      "name": "Supa",
+      "dishes": [
+        {
+          "name": "Supë pule",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Supë viçi",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Supë domatesh",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Supë natyrale",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Supë me kërpudha",
+          "description": "",
+          "price": "3.00"
+        }
+      ]
+    },
+    {
+      "id": "sallata",
+      "name": "Sallata",
+      "dishes": [
+        {
+          "name": "Sallatë lakre",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Sallatë jeshile",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Sallatë domatesh",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Sallatë shope",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Sallatë e përzier",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Sallatë Rio",
+          "description": "Lakër, domate, tranguj, karrota, ullinj, djathë, vezë",
+          "price": "4.50"
+        },
+        {
+          "name": "Sallatë tuna",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Sallatë mish pule",
+          "description": "",
+          "price": "4.00"
+        },
+        {
+          "name": "Sallatë proshutë",
+          "description": "",
+          "price": "4.00"
         }
       ]
     },
@@ -348,32 +565,6 @@
       ]
     },
     {
-      "id": "sallata",
-      "name": "Sallata",
-      "dishes": [
-        {
-          "name": "Sallatë mish pule",
-          "description": "",
-          "price": "4.00"
-        },
-        {
-          "name": "Sallatë proshutë",
-          "description": "",
-          "price": "4.00"
-        },
-        {
-          "name": "Sallatë Rio",
-          "description": "",
-          "price": "4.50"
-        },
-        {
-          "name": "Sallatë tuna",
-          "description": "",
-          "price": "4.50"
-        }
-      ]
-    },
-    {
       "id": "sandwich",
       "name": "Sandwich",
       "dishes": [
@@ -394,7 +585,7 @@
         },
         {
           "name": "Sandwich italian",
-          "description": "Sos domatesh, kaqkavall, proshutë, këpurdha",
+          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha",
           "price": "4.00"
         }
       ]
@@ -453,6 +644,400 @@
           "name": "Sos sweet chili",
           "description": "",
           "price": "0.50"
+        }
+      ]
+    },
+    {
+      "id": "pije-te-nxehta",
+      "name": "Pije të nxehta",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Espresso",
+          "description": "",
+          "price": "0.80"
+        },
+        {
+          "name": "Makiato e vogël",
+          "description": "",
+          "price": "0.80"
+        },
+        {
+          "name": "Makiato e madhe",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Cappuccino",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Çaj",
+          "description": "",
+          "price": "0.70"
+        },
+        {
+          "name": "Bambi",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Qumësht",
+          "description": "",
+          "price": "1.00"
+        }
+      ]
+    },
+    {
+      "id": "pije-freskuese",
+      "name": "Pije freskuese",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Ujë i gazuar",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Ujë i thjeshtë",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Laçin",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Lëng pjeshke",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Lëng dredhëze",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Lëng molle",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Lëng portokalli",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Lëng boronice",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Lëng vishnje",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Coca-Cola",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Fanta Orange",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Fanta Exotic",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Sprite",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Schweppes Tonic",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Schweppes Bitter Lemon",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Çaj i ftohtë",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Multi Sola",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Red Bull",
+          "description": "",
+          "price": "3.00"
+        }
+      ]
+    },
+    {
+      "id": "birra",
+      "name": "Birra",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Birrë Peja",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Birrë Peja Premium",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Birrë Laško",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Birrë Grudo",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Birrë Heineken",
+          "description": "",
+          "price": "2.50"
+        }
+      ]
+    },
+    {
+      "id": "vererat-e-kosoves",
+      "name": "Verërat e Kosovës",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Verë e bardhë e Kosovës 0.75 l",
+          "description": "",
+          "price": "14.00"
+        },
+        {
+          "name": "Verë e kuqe e Kosovës 0.75 l",
+          "description": "",
+          "price": "14.00"
+        },
+        {
+          "name": "Merlot Kosova",
+          "description": "",
+          "price": "16.00"
+        },
+        {
+          "name": "Cabernet Sauvignon",
+          "description": "",
+          "price": "18.00"
+        },
+        {
+          "name": "Cabernet",
+          "description": "",
+          "price": "18.00"
+        },
+        {
+          "name": "Verë Burgund",
+          "description": "",
+          "price": "18.00"
+        }
+      ]
+    },
+    {
+      "id": "vererat-e-huaja",
+      "name": "Verërat e huaja",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Stone Castle e kuqe 0.75 l",
+          "description": "",
+          "price": "14.00"
+        },
+        {
+          "name": "Stone Castle e bardhë 0.75 l",
+          "description": "",
+          "price": "14.00"
+        },
+        {
+          "name": "Vranac 0.75 l",
+          "description": "",
+          "price": "16.00"
+        },
+        {
+          "name": "Vranac Pro Corde",
+          "description": "",
+          "price": "18.00"
+        },
+        {
+          "name": "Merlot Cabernet Maestro",
+          "description": "",
+          "price": "22.00"
+        },
+        {
+          "name": "Merlot Gielo",
+          "description": "",
+          "price": "22.00"
+        },
+        {
+          "name": "Squinzano",
+          "description": "",
+          "price": "24.00"
+        },
+        {
+          "name": "Stone Castle Cabernet Sauvignon",
+          "description": "",
+          "price": "40.00"
+        }
+      ]
+    },
+    {
+      "id": "alkool",
+      "name": "Alkool",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Raki rrushi",
+          "description": "",
+          "price": "1.00"
+        },
+        {
+          "name": "Raki molle",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Raki dardhe",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Vodka Smirnoff",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Vodka Pushkin",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Stock",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Stock Bianco",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Vinjak",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Xhin",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Tequila",
+          "description": "",
+          "price": "2.50"
+        }
+      ]
+    },
+    {
+      "id": "whiskey-dhe-liker",
+      "name": "Whiskey dhe liker",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Ballantine’s",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Jägermeister",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Chivas Regal",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Ramazzotti",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Amaretto",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Campari",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Matiss",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Malibu",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Baileys",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Sambuca",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Martini",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Jack Daniel’s",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Jim Beam",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Johnnie Walker",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Vodka Grey Goose",
+          "description": "",
+          "price": "5.00"
         }
       ]
     }
