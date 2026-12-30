@@ -23,11 +23,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "3.00"
+              "price": "3.50"
             },
             {
               "label": "L",
-              "price": "4.00"
+              "price": "4.50"
             }
           ]
         },
@@ -37,11 +37,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "3.50"
+              "price": "4.00"
             },
             {
               "label": "L",
-              "price": "4.50"
+              "price": "5.00"
             }
           ]
         },
@@ -51,11 +51,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "3.50"
+              "price": "4.00"
             },
             {
               "label": "L",
-              "price": "4.50"
+              "price": "5.00"
             }
           ]
         },
@@ -65,11 +65,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "3.50"
+              "price": "4.00"
             },
             {
               "label": "L",
-              "price": "4.50"
+              "price": "5.00"
             }
           ]
         },
@@ -79,11 +79,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.00"
+              "price": "4.50"
             },
             {
               "label": "L",
-              "price": "5.00"
+              "price": "5.50"
             }
           ]
         },
@@ -93,11 +93,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.00"
+              "price": "4.50"
             },
             {
               "label": "L",
-              "price": "5.00"
+              "price": "5.50"
             }
           ]
         },
@@ -107,11 +107,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.00"
+              "price": "5.00"
             },
             {
               "label": "L",
-              "price": "5.00"
+              "price": "6.00"
             }
           ]
         },
@@ -121,11 +121,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.50"
+              "price": "5.00"
             },
             {
               "label": "L",
-              "price": "5.50"
+              "price": "6.00"
             }
           ]
         },
@@ -135,11 +135,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.50"
+              "price": "5.00"
             },
             {
               "label": "L",
-              "price": "5.50"
+              "price": "6.00"
             }
           ]
         },
@@ -149,33 +149,33 @@
           "sizes": [
             {
               "label": "M",
-              "price": "4.50"
+              "price": "5.00"
             },
             {
               "label": "L",
-              "price": "5.50"
+              "price": "6.00"
             }
           ]
         },
         {
           "name": "Pizza napoli",
           "description": "Sos domatesh, kaqkavall, kërpudha, speca",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Pizza calzone",
           "description": "Sos domatesh, kaqkavall, proshutë, kërpudha",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Pizza stagioni",
           "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, speca",
-          "price": "5.00"
+          "price": "5.50"
         },
         {
           "name": "Pizza diavola",
           "description": "Sos domatesh, kaqkavall, proshutë, qepë, spec i djegës",
-          "price": "5.00"
+          "price": "5.50"
         }
       ]
     },
@@ -190,20 +190,6 @@
           "sizes": [
             {
               "label": "M",
-              "price": "5.00"
-            },
-            {
-              "label": "L",
-              "price": "6.00"
-            }
-          ]
-        },
-        {
-          "name": "Pizza bolognese",
-          "description": "Sos domatesh, kaqkavall, salcë bolognese, origano",
-          "sizes": [
-            {
-              "label": "M",
               "price": "5.50"
             },
             {
@@ -213,8 +199,8 @@
           ]
         },
         {
-          "name": "Pizza me mish pule",
-          "description": "Sos domatesh, kaqkavall, mish pule, origano",
+          "name": "Pizza bolognese",
+          "description": "Sos domatesh, kaqkavall, salcë bolognese, origano",
           "sizes": [
             {
               "label": "M",
@@ -227,16 +213,30 @@
           ]
         },
         {
+          "name": "Pizza me mish pule",
+          "description": "Sos domatesh, kaqkavall, mish pule, origano",
+          "sizes": [
+            {
+              "label": "M",
+              "price": "6.50"
+            },
+            {
+              "label": "L",
+              "price": "7.50"
+            }
+          ]
+        },
+        {
           "name": "Pizza me mish bifteku",
           "description": "Sos domatesh, kaqkavall, copeza të biftekut, origano",
           "sizes": [
             {
               "label": "M",
-              "price": "8.00"
+              "price": "8.50"
             },
             {
               "label": "L",
-              "price": "9.00"
+              "price": "9.50"
             }
           ]
         },
@@ -246,11 +246,11 @@
           "sizes": [
             {
               "label": "M",
-              "price": "8.50"
+              "price": "9.00"
             },
             {
               "label": "L",
-              "price": "9.50"
+              "price": "10.00"
             }
           ]
         }
@@ -264,32 +264,32 @@
         {
           "name": "Bolognese",
           "description": "Mish i bluar, qepë, domate të freskëta",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Napoli",
           "description": "Domate e freskët, sos domatesh, vaj ulliri, hudhër, borzilok, parmezan",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Quattro formaggi",
           "description": "Katër lloje djathi",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Carbonara",
           "description": "Salcë e bardhë, mish i tharë, vezë",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Funghi",
           "description": "Salcë e bardhë, kërpudha",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Spinachi",
           "description": "Salcë e bardhë, spinaq",
-          "price": "4.50"
+          "price": "5.50"
         },
         {
           "name": "Me kocka bifteku",
@@ -310,17 +310,17 @@
         {
           "name": "Risotto vegjitarian",
           "description": "Sallatë, oriz, perime, salcë",
-          "price": "4.00"
+          "price": "4.50"
         },
         {
           "name": "Risotto mish pule",
           "description": "Sallatë, oriz, perime, mish pule, salcë",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Risotto mish viqi",
           "description": "Sallatë, oriz, perime, mish viqi, salcë",
-          "price": "5.00"
+          "price": "5.50"
         },
         {
           "name": "Risotto fruta di mare",
@@ -347,13 +347,13 @@
         {
           "name": "Skënderbeg Rio",
           "description": "",
-          "price": "8.50",
+          "price": "10.00",
           "tag": "Komplet"
         },
         {
           "name": "Mish në tavë",
           "description": "",
-          "price": "7.00"
+          "price": "8.00"
         },
         {
           "name": "Mish në tavë për 2 persona, 500 g",
@@ -368,13 +368,13 @@
         {
           "name": "Mish në avull",
           "description": "",
-          "price": "8.50",
+          "price": "9.50",
           "tag": "Komplet"
         },
         {
           "name": "Medalion natyral",
           "description": "",
-          "price": "9.50",
+          "price": "11.00",
           "tag": "Komplet"
         },
         {
@@ -503,17 +503,17 @@
         {
           "name": "Sallatë mish pule",
           "description": "",
-          "price": "4.00"
+          "price": "5.00"
         },
         {
           "name": "Sallatë Rio",
           "description": "Lakër, domate, tranguj, karrota, ullinj, djathë, vezë",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Sallatë tuna",
           "description": "",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Sallatë Caprese",
@@ -523,27 +523,27 @@
         {
           "name": "Sallatë shope",
           "description": "",
-          "price": "3.00"
+          "price": "4.00"
         },
         {
           "name": "Sallatë e përzier",
           "description": "",
-          "price": "3.00"
+          "price": "4.00"
         },
         {
           "name": "Sallatë proshutë",
           "description": "",
-          "price": "4.00"
+          "price": "5.00"
         },
         {
           "name": "Sallatë lakre",
           "description": "",
-          "price": "2.00"
+          "price": "3.00"
         },
         {
           "name": "Sallatë jeshile",
           "description": "",
-          "price": "2.50"
+          "price": "3.00"
         },
         {
           "name": "Sallatë për 2 persona",
@@ -690,17 +690,17 @@
         {
           "name": "Espresso",
           "description": "",
-          "price": "0.80"
+          "price": "1.00"
         },
         {
           "name": "Makiato e vogël",
           "description": "",
-          "price": "0.80"
+          "price": "1.20"
         },
         {
           "name": "Makiato e madhe",
           "description": "",
-          "price": "1.00"
+          "price": "1.20"
         },
         {
           "name": "Cappuccino",
@@ -710,7 +710,7 @@
         {
           "name": "Çaj",
           "description": "",
-          "price": "0.70"
+          "price": "1.00"
         },
         {
           "name": "Bambi",
@@ -983,12 +983,12 @@
         {
           "name": "Raki rrushi",
           "description": "",
-          "price": "1.00"
+          "price": "1.50"
         },
         {
           "name": "Raki molle",
           "description": "",
-          "price": "2.00"
+          "price": "1.50"
         },
         {
           "name": "Raki kumbulle",
@@ -1050,17 +1050,17 @@
         {
           "name": "Ballantine’s",
           "description": "",
-          "price": "2.50"
+          "price": "3.00"
         },
         {
           "name": "Jägermeister",
           "description": "",
-          "price": "2.50"
+          "price": "3.00"
         },
         {
           "name": "Chivas Regal",
           "description": "",
-          "price": "2.50"
+          "price": "4.50"
         },
         {
           "name": "Ramazzotti",
@@ -1110,7 +1110,7 @@
         {
           "name": "Jim Beam",
           "description": "",
-          "price": "3.50"
+          "price": "3.00"
         },
         {
           "name": "Red Label",
