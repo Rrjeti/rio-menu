@@ -116,8 +116,8 @@
           ]
         },
         {
-          "name": "Pizza shtëpie",
-          "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, speca, qepë, origano",
+          "name": "Pizza Rio",
+          "description": "Sos domatesh, kaqkavall, mish i thatë, kërpudha, speca, qepë, origano",
           "sizes": [
             {
               "label": "M",
@@ -176,11 +176,6 @@
           "name": "Pizza diavola",
           "description": "Sos domatesh, kaqkavall, proshutë, qepë, spec i djegës",
           "price": "5.00"
-        },
-        {
-          "name": "Pizza Rio",
-          "description": "Sos domatesh, kaqkavall, mish i thatë, kërpudha, speca, qepë",
-          "price": "5.50"
         }
       ]
     },
@@ -273,7 +268,7 @@
         },
         {
           "name": "Napoli",
-          "description": "Sos domatesh, purrinj",
+          "description": "Domate e freskët, sos domatesh, vaj ulliri, hudhër, borzilok, parmezan",
           "price": "4.50"
         },
         {
@@ -336,7 +331,7 @@
     },
     {
       "id": "pjata-me-mish",
-      "name": "Pjata me mish",
+      "name": "Mishëra",
       "dishes": [
         {
           "name": "Speca në tavë me kajmak",
@@ -361,6 +356,16 @@
           "price": "7.00"
         },
         {
+          "name": "Mish në tavë për 2 persona, 500 g",
+          "description": "",
+          "price": "15.00"
+        },
+        {
+          "name": "Mish në tavë për 4 persona, 1 kg",
+          "description": "",
+          "price": "30.00"
+        },
+        {
           "name": "Mish në avull",
           "description": "",
           "price": "8.50",
@@ -373,6 +378,11 @@
           "tag": "Komplet"
         },
         {
+          "name": "Medalion me salcë kërpudhash",
+          "description": "",
+          "price": "12.00"
+        },
+        {
           "name": "Medalion me salcë të bardhë",
           "description": "",
           "price": "TODO"
@@ -380,12 +390,12 @@
         {
           "name": "Biftek natyral",
           "description": "",
-          "price": "TODO"
+          "price": "13.00"
         },
         {
-          "name": "Biftek me kërpudha",
+          "name": "Biftek me salcë kërpudhash",
           "description": "",
-          "price": "TODO"
+          "price": "15.00"
         },
         {
           "name": "Biftek me salcë të bardhë",
@@ -395,7 +405,12 @@
         {
           "name": "Biftek me salcë spinaqi",
           "description": "",
-          "price": "TODO"
+          "price": "15.00"
+        },
+        {
+          "name": "Biftek me salcë demi glace",
+          "description": "",
+          "price": "15.00"
         },
         {
           "name": "Specialitet me 3 lloje mishi",
@@ -486,29 +501,9 @@
       "name": "Sallata",
       "dishes": [
         {
-          "name": "Sallatë lakre",
+          "name": "Sallatë mish pule",
           "description": "",
-          "price": "2.00"
-        },
-        {
-          "name": "Sallatë jeshile",
-          "description": "",
-          "price": "2.50"
-        },
-        {
-          "name": "Sallatë domatesh",
-          "description": "",
-          "price": "2.50"
-        },
-        {
-          "name": "Sallatë shope",
-          "description": "",
-          "price": "3.00"
-        },
-        {
-          "name": "Sallatë e përzier",
-          "description": "",
-          "price": "3.00"
+          "price": "4.00"
         },
         {
           "name": "Sallatë Rio",
@@ -521,14 +516,44 @@
           "price": "4.50"
         },
         {
-          "name": "Sallatë mish pule",
+          "name": "Sallatë Caprese",
           "description": "",
-          "price": "4.00"
+          "price": "5.00"
+        },
+        {
+          "name": "Sallatë shope",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Sallatë e përzier",
+          "description": "",
+          "price": "3.00"
         },
         {
           "name": "Sallatë proshutë",
           "description": "",
           "price": "4.00"
+        },
+        {
+          "name": "Sallatë lakre",
+          "description": "",
+          "price": "2.00"
+        },
+        {
+          "name": "Sallatë jeshile",
+          "description": "",
+          "price": "2.50"
+        },
+        {
+          "name": "Sallatë për 2 persona",
+          "description": "",
+          "price": "7.50"
+        },
+        {
+          "name": "Sallatë për 4 persona",
+          "description": "",
+          "price": "10.00"
         }
       ]
     },
@@ -545,6 +570,16 @@
           "name": "Ajkë tradicionale",
           "description": "",
           "price": "TODO"
+        },
+        {
+          "name": "Lakër rasoj",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Speca turshi",
+          "description": "",
+          "price": "3.50"
         }
       ]
     },
@@ -807,14 +842,14 @@
           "price": "2.00"
         },
         {
-          "name": "Birrë Grudo",
-          "description": "",
-          "price": "2.00"
-        },
-        {
           "name": "Birrë Heineken",
           "description": "",
           "price": "2.50"
+        },
+        {
+          "name": "Corona",
+          "description": "",
+          "price": "3.50"
         }
       ]
     },
@@ -903,6 +938,44 @@
       ]
     },
     {
+      "id": "vererat-e-vogla",
+      "name": "Verërat e vogla",
+      "note": "187 ml",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Stone Castle Chardonnay",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "Alexandria e bardhë",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Alexandria e kuqe",
+          "description": "",
+          "price": "3.50"
+        },
+        {
+          "name": "Vranac Pro Corde",
+          "description": "",
+          "price": "4.50"
+        },
+        {
+          "name": "J.P. Chenet e bardhë",
+          "description": "",
+          "price": "5.00"
+        },
+        {
+          "name": "J.P. Chenet e kuqe",
+          "description": "",
+          "price": "5.00"
+        }
+      ]
+    },
+    {
       "id": "alkool",
       "name": "Alkool",
       "compact": true,
@@ -918,7 +991,17 @@
           "price": "2.00"
         },
         {
+          "name": "Raki kumbulle",
+          "description": "",
+          "price": "1.50"
+        },
+        {
           "name": "Raki dardhe",
+          "description": "",
+          "price": "3.00"
+        },
+        {
+          "name": "Raki ftoni",
           "description": "",
           "price": "3.00"
         },
@@ -1030,12 +1113,32 @@
           "price": "3.50"
         },
         {
+          "name": "Red Label",
+          "description": "",
+          "price": "3.00"
+        },
+        {
           "name": "Johnnie Walker",
           "description": "",
           "price": "3.50"
         },
         {
           "name": "Vodka Grey Goose",
+          "description": "",
+          "price": "5.00"
+        },
+        {
+          "name": "Rum",
+          "description": "",
+          "price": "1.50"
+        },
+        {
+          "name": "Hennessy",
+          "description": "",
+          "price": "5.00"
+        },
+        {
+          "name": "Gin Hendrick’s",
           "description": "",
           "price": "5.00"
         }
