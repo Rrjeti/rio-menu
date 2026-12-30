@@ -334,11 +334,6 @@
       "name": "Mishëra",
       "dishes": [
         {
-          "name": "Speca në tavë me kajmak",
-          "description": "",
-          "price": "6.00"
-        },
-        {
           "name": "Stek pule",
           "description": "",
           "price": "6.00",
@@ -426,42 +421,42 @@
         {
           "name": "Omëletë natyrale",
           "description": "Vezë, sallatë",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë me kaqkavall",
           "description": "Vezë, sallatë, kaqkavall",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë me kërpudha",
           "description": "Vezë, sallatë, kërpudha",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë me proshutë",
           "description": "Vezë, sallatë, proshutë",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë me sallam",
           "description": "Vezë, sallatë, sallam",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë vegjetariane",
           "description": "Vezë, sallatë, domate, speca, qepë",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Omëletë proshuto funghi",
           "description": "Vezë, sallatë, proshutë, kërpudha",
-          "price": "4.50"
+          "price": "5.00"
         },
         {
           "name": "Omëletë Rio",
           "description": "Proshutë, vezë, sallatë, sallam, kaqkavall",
-          "price": "4.50"
+          "price": "5.00"
         }
       ]
     },
@@ -564,12 +559,13 @@
         {
           "name": "Fli tradicionale",
           "description": "",
-          "price": "TODO"
+          "price": "5.50",
+          "tag": "Pyetni kamerierin"
         },
         {
-          "name": "Ajkë tradicionale",
+          "name": "Speca në tavë me kajmak",
           "description": "",
-          "price": "TODO"
+          "price": "6.00"
         },
         {
           "name": "Lakër rasoj",
@@ -580,6 +576,11 @@
           "name": "Speca turshi",
           "description": "",
           "price": "3.50"
+        },
+        {
+          "name": "Spec, 1 copë",
+          "description": "",
+          "price": "1.00"
         }
       ]
     },
@@ -590,12 +591,12 @@
         {
           "name": "Brusketa",
           "description": "",
-          "price": "TODO"
+          "price": "4.00"
         },
         {
-          "name": "Kërpudha",
+          "name": "Kërpudha të fërguara",
           "description": "",
-          "price": "TODO"
+          "price": "4.00"
         }
       ]
     },
@@ -854,61 +855,15 @@
       ]
     },
     {
-      "id": "vererat-e-kosoves",
-      "name": "Verërat e Kosovës",
+      "id": "vererat-e-kuqe",
+      "name": "Verërat e kuqe",
+      "note": "750 ml",
       "compact": true,
       "dishes": [
         {
-          "name": "Verë e bardhë e Kosovës 0.75 l",
+          "name": "Alexandria",
           "description": "",
-          "price": "14.00"
-        },
-        {
-          "name": "Verë e kuqe e Kosovës 0.75 l",
-          "description": "",
-          "price": "14.00"
-        },
-        {
-          "name": "Merlot Kosova",
-          "description": "",
-          "price": "16.00"
-        },
-        {
-          "name": "Cabernet Sauvignon",
-          "description": "",
-          "price": "18.00"
-        },
-        {
-          "name": "Cabernet",
-          "description": "",
-          "price": "18.00"
-        },
-        {
-          "name": "Verë Burgund",
-          "description": "",
-          "price": "18.00"
-        }
-      ]
-    },
-    {
-      "id": "vererat-e-huaja",
-      "name": "Verërat e huaja",
-      "compact": true,
-      "dishes": [
-        {
-          "name": "Stone Castle e kuqe 0.75 l",
-          "description": "",
-          "price": "14.00"
-        },
-        {
-          "name": "Stone Castle e bardhë 0.75 l",
-          "description": "",
-          "price": "14.00"
-        },
-        {
-          "name": "Vranac 0.75 l",
-          "description": "",
-          "price": "16.00"
+          "price": "15.00"
         },
         {
           "name": "Vranac Pro Corde",
@@ -916,24 +871,82 @@
           "price": "18.00"
         },
         {
-          "name": "Merlot Cabernet Maestro",
+          "name": "Vranac",
+          "description": "",
+          "price": "13.00"
+        },
+        {
+          "name": "Stone Castle Amphora",
+          "description": "",
+          "price": "9.00"
+        },
+        {
+          "name": "J.P. Chenet",
+          "description": "",
+          "price": "23.00"
+        },
+        {
+          "name": "T’ga za Jug",
+          "description": "",
+          "price": "18.00"
+        },
+        {
+          "name": "Merlot",
+          "description": "",
+          "price": "12.00"
+        },
+        {
+          "name": "Merlot Select",
+          "description": "",
+          "price": "16.00"
+        },
+        {
+          "name": "Zonin",
+          "description": "",
+          "price": "TODO"
+        }
+      ]
+    },
+    {
+      "id": "vererat-e-bardha",
+      "name": "Verërat e bardha",
+      "note": "750 ml",
+      "compact": true,
+      "dishes": [
+        {
+          "name": "Stone Castle Chardonnay",
+          "description": "",
+          "price": "35.00"
+        },
+        {
+          "name": "Stone Castle Pinot Grigio",
+          "description": "",
+          "price": "20.00"
+        },
+        {
+          "name": "Stone Castle verë e bardhë",
+          "description": "",
+          "price": "7.50"
+        },
+        {
+          "name": "Plantaže Chardonnay",
+          "description": "",
+          "price": "15.00"
+        },
+        {
+          "name": "J.P. Chenet",
+          "description": "",
+          "price": "23.00"
+        },
+        {
+          "name": "Alexandria",
+          "description": "",
+          "price": "15.00"
+        },
+        {
+          "name": "Alexandria Premium Cuvée",
           "description": "",
           "price": "22.00"
-        },
-        {
-          "name": "Merlot Gielo",
-          "description": "",
-          "price": "22.00"
-        },
-        {
-          "name": "Squinzano",
-          "description": "",
-          "price": "24.00"
-        },
-        {
-          "name": "Stone Castle Cabernet Sauvignon",
-          "description": "",
-          "price": "40.00"
         }
       ]
     },
@@ -946,17 +959,17 @@
         {
           "name": "Stone Castle Chardonnay",
           "description": "",
-          "price": "4.50"
+          "price": "4.00"
         },
         {
           "name": "Alexandria e bardhë",
           "description": "",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Alexandria e kuqe",
           "description": "",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Vranac Pro Corde",
@@ -966,12 +979,12 @@
         {
           "name": "J.P. Chenet e bardhë",
           "description": "",
-          "price": "5.00"
+          "price": "4.50"
         },
         {
           "name": "J.P. Chenet e kuqe",
           "description": "",
-          "price": "5.00"
+          "price": "4.50"
         }
       ]
     },
