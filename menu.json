@@ -543,12 +543,17 @@
         {
           "name": "Sallatë për 2 persona",
           "description": "",
-          "price": "7.50"
+          "price": "6.00"
+        },
+        {
+          "name": "Sallatë për 3 persona",
+          "description": "",
+          "price": "9.00"
         },
         {
           "name": "Sallatë për 4 persona",
           "description": "",
-          "price": "10.00"
+          "price": "12.00"
         }
       ]
     },
