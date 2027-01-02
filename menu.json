@@ -160,7 +160,16 @@
         {
           "name": "Pizza napoli",
           "description": "Sos domatesh, kaqkavall, kërpudha, speca",
-          "price": "5.00"
+          "sizes": [
+            {
+              "label": "M",
+              "price": "5.00"
+            },
+            {
+              "label": "L",
+              "price": "6.00"
+            }
+          ]
         },
         {
           "name": "Pizza calzone",
@@ -170,12 +179,30 @@
         {
           "name": "Pizza stagioni",
           "description": "Sos domatesh, kaqkavall, proshutë, kërpudha, speca",
-          "price": "5.50"
+          "sizes": [
+            {
+              "label": "M",
+              "price": "5.00"
+            },
+            {
+              "label": "L",
+              "price": "6.00"
+            }
+          ]
         },
         {
           "name": "Pizza diavola",
           "description": "Sos domatesh, kaqkavall, proshutë, qepë, spec i djegës",
-          "price": "5.50"
+          "sizes": [
+            {
+              "label": "M",
+              "price": "5.00"
+            },
+            {
+              "label": "L",
+              "price": "6.00"
+            }
+          ]
         }
       ]
     },
@@ -292,6 +319,11 @@
           "price": "5.50"
         },
         {
+          "name": "Me mish pule",
+          "description": "",
+          "price": "6.00"
+        },
+        {
           "name": "Me kocka bifteku",
           "description": "Salcë domatesh, spec i djegës, origano",
           "price": "9.50"
@@ -336,7 +368,7 @@
         {
           "name": "Stek pule",
           "description": "",
-          "price": "6.00",
+          "price": "6.50",
           "tag": "Komplet"
         },
         {
@@ -601,7 +633,7 @@
         {
           "name": "Kërpudha të fërguara",
           "description": "",
-          "price": "4.00"
+          "price": "4.50"
         }
       ]
     },
@@ -612,22 +644,22 @@
         {
           "name": "Sandwich proshutë",
           "description": "Sos domatesh, kaqkavall, proshutë",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Sandwich tuna",
           "description": "Sos domatesh, kaqkavall, tuna",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Sandwich pule",
           "description": "Sos domatesh, kaqkavall, proshutë pule",
-          "price": "3.50"
+          "price": "4.00"
         },
         {
           "name": "Sandwich italian",
           "description": "Sos domatesh, kaqkavall, proshutë, kërpudha",
-          "price": "4.00"
+          "price": "4.50"
         }
       ]
     },
